@@ -35,20 +35,6 @@ public class DMHRightClickEvent {
     public static final Map<Block, Block> RAKE_MAP = new HashMap<>();
     public static final Map<Block, Block> TILL_MAP = new HashMap<>();
 
-    @SubscribeEvent
-    public static void rightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        InteractionHand hand = event.getHand();
-        Player player = event.getEntity();
-        Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockHitResult result = event.getHitVec();
-        ItemStack stack = event.getItemStack();
-
-        handleAlphacenePath(event);
-        handleUntillFarmland(event);
-    }
-
-
 
 
     public static void registerHoeTills() {
@@ -79,31 +65,6 @@ public class DMHRightClickEvent {
             first = first.hasProperty(prop) ? first.setValue(prop, template.getValue(prop)) : first;
         }
         return first;
-    }
-
-    private static void handleAlphacenePath(PlayerInteractEvent.RightClickBlock event) {
-        Block alphaceneGrass = ForgeRegistries.BLOCKS.getValue(DMHUtils.Constants.ALPHACENE_GRASS_BLOCK);
-        if (alphaceneGrass == null) {
-            return;
-        }
-
-        ItemStack stack = event.getItemStack();
-        Player player = event.getEntity();
-        Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = level.getBlockState(pos);
-
-        if (event.getFace() != Direction.DOWN && stack.canPerformAction(ToolActions.SHOVEL_FLATTEN) && !player.isSpectator() && level.isEmptyBlock(pos.above())) {
-            if (state.is(alphaceneGrass)) {
-                level.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1, 1);
-                if (!level.isClientSide) {
-                    stack.hurtAndBreak(1, player, (damage) -> damage.broadcastBreakEvent(event.getHand()));
-                    level.setBlock(pos, DMHBlocks.ALPHACENE_PATH.get().defaultBlockState(), Block.UPDATE_ALL_IMMEDIATE);
-                }
-                event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
-                event.setCanceled(true);
-            }
-        }
     }
 
     public static void handleUntillFarmland(PlayerInteractEvent.RightClickBlock event) {

@@ -80,7 +80,6 @@ public class DoltModHow {
         }
 
         DataGenerator dataGen = event.getGenerator();
-        PackOutput packOutput = dataGen.getPackOutput();
         boolean includeServer = event.includeServer();
 
         DMHBlockTags taggies = new DMHBlockTags(event);

@@ -22,7 +22,6 @@
     "vanilla.LivingEntityMixin",
     "vanilla.LootTableTriggerMixin",
     "vanilla.NoteBlockMixin",
-    "vanilla.ProtectionEnchantmentMixin",
     "vanilla.RecordItemMixin",
     "vanilla.ServerLevelMixin",
     "vanilla.ServerPlayerMixin",

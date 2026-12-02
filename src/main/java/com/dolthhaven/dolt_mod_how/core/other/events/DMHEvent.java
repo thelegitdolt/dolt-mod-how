@@ -10,15 +10,18 @@ import com.dolthhaven.dolt_mod_how.integration.DMHACCompat;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
@@ -29,73 +32,44 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.event.entity.living.MobSpawnEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import static net.minecraft.world.InteractionHand.MAIN_HAND;
 
-@Mod.EventBusSubscriber(modid = DoltModHow.MOD_ID)
+@EventBusSubscriber(modid = DoltModHow.MOD_ID)
 public class DMHEvent {
     private static final UniformInt COMMON_ORE = UniformInt.of(0, 2);
     private static final UniformInt RARE_ORE = UniformInt.of(1, 3);
 
-    @SubscribeEvent
-    public static void projectileImpact(ProjectileImpactEvent event) {
-        if (event.getProjectile() instanceof ThrownTrident trident && trident.isChanneling()) {
-            if (event.getRayTraceResult() instanceof BlockHitResult result) {
-                Level level = trident.level();
-                BlockPos pos = result.getBlockPos();
-                if (!level.isThundering() || !level.canSeeSky(pos.above()))
-                    return;
-
-                if (level.getBlockState(pos).is(DMHTags.CHANNELS_LIGHTNING)) {
-                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-                    if (bolt == null)
-                        return;
-
-                    bolt.moveTo(Vec3.atBottomCenterOf(pos.above()));
-                    bolt.setCause(event.getProjectile().getOwner() instanceof ServerPlayer player ? player : null);
-                    level.addFreshEntity(bolt);
-                    level.playSound(null, pos, SoundEvents.TRIDENT_THUNDER, SoundSource.WEATHER, 5.0F, 1.0F);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void removePoisonIfPlayerKillsArthropodWithBOA(LivingDeathEvent event) {
-        Entity entity = event.getEntity();
-
-        if (entity.level() instanceof ServerLevel SL && event.getSource().getEntity() instanceof LivingEntity attacker) {
-
-            boolean shouldRemovePoison = attacker.hasEffect(MobEffects.POISON)
-                    && attacker.getItemInHand(MAIN_HAND).getAllEnchantments().containsKey(Enchantments.BANE_OF_ARTHROPODS)
-                    && event.getEntity().getMobType() == MobType.ARTHROPOD;
-
-            if (shouldRemovePoison) {
-                attacker.removeEffect(MobEffects.POISON);
-                for (int i = 0; i < 7; i++) {
-                    SL.sendParticles(DMHParticles.POISON_HEART.get(), attacker.getRandomX(0.5f), attacker.getRandomY(), attacker.getRandomZ(0.5), 1,
-                            0, 0, 0, 0);
-                    ;
-                }
-                SL.playSound(attacker, attacker.getOnPos(), SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.PLAYERS, 1.0f, 1.0f);
-            }
-        }
-    }
+//    @SubscribeEvent
+//    public static void removePoisonIfPlayerKillsArthropodWithBOA(LivingDeathEvent event) {
+//        Entity entity = event.getEntity();
+//
+//        if (entity.level() instanceof ServerLevel SL && event.getSource().getEntity() instanceof LivingEntity attacker) {
+//
+//            boolean shouldRemovePoison = attacker.hasEffect(MobEffects.POISON)
+//                    && attacker.getItemInHand(MAIN_HAND).getAllEnchantments().containsKey(Enchantments.BANE_OF_ARTHROPODS)
+//                    && event.getEntity().getType().is(EntityTypeTags.ARTHROPOD);
+//
+//            if (shouldRemovePoison) {
+//                attacker.removeEffect(MobEffects.POISON);
+//                for (int i = 0; i < 7; i++) {
+//                    SL.sendParticles(DMHParticles.POISON_HEART.get(), attacker.getRandomX(0.5f), attacker.getRandomY(), attacker.getRandomZ(0.5), 1,
+//                            0, 0, 0, 0);
+//                    ;
+//                }
+//                SL.playSound(attacker, attacker.getOnPos(), SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.PLAYERS, 1.0f, 1.0f);
+//            }
+//        }
+//    }
 
     @SubscribeEvent
     public static void onPlayerBreakOreEvent(BlockEvent.BreakEvent event) {
@@ -115,10 +89,10 @@ public class DMHEvent {
                 return;
             }
 
-            if (event.getExpToDrop() == 0) {
+            if (event.() == 0) {
                 if (state.is(DMHTags.COMMON_ORES)) {
                     int exp = COMMON_ORE.sample(level.getRandom());
-                    event.setExpToDrop(exp);
+                    event.getState().getExpDrop()
                 } else if (state.is(DMHTags.RARE_ORES)) {
                     event.setExpToDrop(RARE_ORE.sample(level.getRandom()));
                 }

@@ -13,11 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemProperties.class)
 public class ItemPropertiesMixin {
-    @Inject(method = "net/minecraft/client/renderer/item/ItemProperties.lambda$static$12(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/core/GlobalPos;",
-    at = @At("RETURN"), cancellable = true)
-    private static void thing(ClientLevel level, ItemStack stack, Entity entity, CallbackInfoReturnable<GlobalPos> cir) {
-        if (RecoveryCompassItem.isLocked(stack)) {
-            cir.setReturnValue(RecoveryCompassItem.getLockedPosition(stack.getTag()));
-        }
-    }
+//    @Inject(method = "net/minecraft/client/renderer/item/ItemProperties.lambda$static$12(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/core/GlobalPos;",
+//    at = @At("RETURN"), cancellable = true)
+//    private static void thing(ClientLevel level, ItemStack stack, Entity entity, CallbackInfoReturnable<GlobalPos> cir) {
+//        if (RecoveryCompassItem.isLocked(stack)) {
+//            cir.setReturnValue(RecoveryCompassItem.getLockedPosition(stack.getTag()));
+//        }
+//    }
 }

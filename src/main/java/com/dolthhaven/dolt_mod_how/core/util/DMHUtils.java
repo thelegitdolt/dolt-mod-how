@@ -16,23 +16,17 @@ public class DMHUtils {
     public static class Constants {
         public static final String ALEXS_CAVES = "alexscaves";
         public static final String ATMOSPHERIC = "atmospheric";
-        public static final String BOP = "biomesoplenty";
         public static final String BLASTED_BARRENS = "blasted_barrens";
         public static final String BREWING_AND_CHEWING = "brewinandchewin";
-        public static final String BUZZIER_BEES = "buzzier_bees";
-        public static final String CAVERNS_AND_CHASMS = "caverns_and_chasms";
+
+
         public static final String CAVE_DELIGHT = "cavedelight";
         public static final String DOOM_AND_GLOOM = "doom_and_gloom";
-        public static final String DYE_DEPOT = "dye_depot";
         public static final String ENVIRONMENTAL = "environmental";
         public static final String FARMERS_DELIGHT = "farmersdelight";
-        public static final String FTGU = "ftgu";
-        public static final String HEART_CRYSTALS = "heart_crystals";
         public static final String MOWZIES_MOBS = "mowziesmobs";
-        public static final String MY_NETHERS_DELIGHT = "mynethersdelight";
         public static final String NEAPOLITAN = "neapolitan";
         public static final String JNE = "netherexp";
-        public static final String OREGANIZED = "oreganized";
         public static final String UPGRADE_AQUATIC = "upgrade_aquatic";
         public static final String SPAWN = "spawn";
         public static final String SPECIES = "species";
@@ -40,30 +34,6 @@ public class DMHUtils {
         public static final String WILDER_FLOWERS = "wilderflowers";
         public static final String WOODWORKS = "woodworks";
 
-
-        public static final ResourceLocation ALPHACENE_GRASS_BLOCK = new ResourceLocation(SPECIES, "alphacene_grass_block");
-
-        public static final ResourceLocation FOUR_LEAF_CLOVER = new ResourceLocation(BUZZIER_BEES, "four_leaf_clover");
-
-        public static final ResourceLocation GOLDEN_LAVA_BUCKET = new ResourceLocation(CAVERNS_AND_CHASMS, "golden_lava_bucket");
-
-        public static final ResourceLocation RAKED_SAND = new ResourceLocation(MOWZIES_MOBS, "raked_sand");
-        public static final ResourceLocation RED_RAKED_SAND = new ResourceLocation(MOWZIES_MOBS, "red_raked_sand");
-        public static final ResourceLocation ARID_SAND = new ResourceLocation(ATMOSPHERIC, "arid_sand");
-        public static final ResourceLocation RED_ARID_SAND = new ResourceLocation(ATMOSPHERIC, "red_arid_sand");
-        public static final ResourceLocation ASHEN_SAND = new ResourceLocation(BLASTED_BARRENS, "ashen_sand");
-
-        public static final ResourceLocation ACID = new ResourceLocation(ALEXS_CAVES, "acid");
-        public static final ResourceLocation PURPLE_SODA = new ResourceLocation(ALEXS_CAVES, "purple_soda");
-
-        public static final ResourceLocation ZIRCONIA = new ResourceLocation(CAVERNS_AND_CHASMS, "zirconia");
-
-        public static final ResourceLocation MOLTEN_LEAD = new ResourceLocation(OREGANIZED, "molten_lead");
-        public static final ResourceLocation ECTOPLASM = new ResourceLocation(JNE, "ectoplasm");
-        public static final ResourceLocation DINOSAUR_CHOP = new ResourceLocation(ALEXS_CAVES, "dinosaur_chop");
-        public static final ResourceLocation COOKED_DINOSAUR_CHOPS = new ResourceLocation(ALEXS_CAVES, "cooked_dinosaur_chop");
-
-        public static final ResourceLocation STICKBUG = new ResourceLocation(SPAWN,"stickbug");
 
         public static final ResourceLocation FALLEN_LEAVES = new ResourceLocation(SPAWN,"fallen_leaves");
 

@@ -1,12 +1,15 @@
 package com.dolthhaven.dolt_mod_how.common.loot.modifiers;
 
-import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
+import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import com.google.common.base.Suppliers;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.Util;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -14,10 +17,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraftforge.common.loot.IGlobalLootModifier;
-import net.minecraftforge.common.loot.LootModifier;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.common.loot.LootModifier;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -25,8 +29,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class LuckModifier extends LootModifier {
-    public static final Supplier<Codec<LuckModifier>> CODEC = Suppliers.memoize(() ->
-            RecordCodecBuilder.create(inst -> codecStart(inst)
+    public static final Supplier<MapCodec<LuckModifier>> CODEC = Suppliers.memoize(() ->
+            RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
                     .and(ResourceLocation.CODEC.listOf().fieldOf("blacklist").forGetter(a -> a.blacklistTables))
                     .apply(inst, LuckModifier::new)));
 
@@ -39,9 +43,9 @@ public class LuckModifier extends LootModifier {
 
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext ctx) {
-        if (ctx.hasParam(LootContextParams.BLOCK_STATE) || ctx.hasParam(LootContextParams.KILLER_ENTITY) || ctx.getLuck() == 0) return generatedLoot;
+        if (ctx.hasParam(LootContextParams.BLOCK_STATE) || ctx.hasParam(LootContextParams.ATTACKING_ENTITY) || ctx.getLuck() == 0) return generatedLoot;
 
-        Item clover = DMHUtils.getPotentialItem(DMHUtils.Constants.FOUR_LEAF_CLOVER);
+        Item clover = Consts.FOUR_LEAF_CLOVER.item();
         float luck = ctx.getLuck();
         int lootSize = generatedLoot.size(); if (lootSize == 0) return generatedLoot;
 
@@ -62,12 +66,12 @@ public class LuckModifier extends LootModifier {
                 }
 
                 if (ctx.getRandom().nextDouble() < addThirteenOdds) {
-                    generatedLoot.add(new ItemStack(Items.MUSIC_DISC_13));
+                    generatedLoot.add(Items.MUSIC_DISC_13.getDefaultInstance());
                 }
             }
 
             if (luck > 0) {
-                List<ItemStack> stacks = rollLootTableWithNoLuck(ctx);
+                List<ItemStack> stacks = rollLootTableWithNoLuck(ctx.getLevel(), ctx);
 
                 for (int i = 0; i < weightedRound(luck, random); i++) {
                     Util.getRandomSafe(stacks, random).ifPresent(stack -> {
@@ -93,20 +97,22 @@ public class LuckModifier extends LootModifier {
         return floored + (random.nextDouble() < decimal ? 1 : 0);
     }
 
-    private static List<ItemStack> rollLootTableWithNoLuck(LootContext ctx) {
+    private static List<ItemStack> rollLootTableWithNoLuck(ServerLevel level, LootContext ctx) {
         float oldLuck = ctx.getLuck();
         LootParams lootParams = ctx.params;
         lootParams.luck = 0;
 
         List<ItemStack> items = new ArrayList<>();
-        ctx.getResolver().getLootTable(ctx.getQueriedLootTableId()).getRandomItems(ctx, items::add);
+        LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ctx.getQueriedLootTableId()));
+
+        table.getRandomItems(ctx, items::add);
 
         lootParams.luck = oldLuck;
         return items;
     }
 
     @Override
-    public Codec<? extends IGlobalLootModifier> codec() {
+    public MapCodec<? extends IGlobalLootModifier> codec() {
         return CODEC.get();
     }
 }

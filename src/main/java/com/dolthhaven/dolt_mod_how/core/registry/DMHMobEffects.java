@@ -3,6 +3,7 @@ package com.dolthhaven.dolt_mod_how.core.registry;
 import com.dolthhaven.dolt_mod_how.common.effect.GenerosityMobEffect;
 import com.dolthhaven.dolt_mod_how.common.effect.MimingMobEffect;
 import com.dolthhaven.dolt_mod_how.core.DoltModHow;
+import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
@@ -29,10 +30,7 @@ public class DMHMobEffects {
             () -> new Potion("generosity", new MobEffectInstance(GENEROSITY)));
 
     public static void registerBrewingRecipes() {
-        Item item = DMHUtils.getPotentialItem(DMHUtils.Constants.ZIRCONIA);
-        if (item == null) {
-            item = Items.SCULK;
-        }
+        Item item = Consts.ZIRCONIA.itemOr(Items.SCULK);
 
 //        DataUtil.addMix(Potions.AWKWARD, item, NORMAL_MIMING.get());
 //        DataUtil.addMix(NORMAL_MIMING.get(), Items.GLOWSTONE_DUST, MIMING_STRONG.get());

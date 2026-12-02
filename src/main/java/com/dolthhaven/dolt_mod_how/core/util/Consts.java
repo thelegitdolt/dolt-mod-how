@@ -14,6 +14,14 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 public class Consts {
+    public static final ModId BUZZIER_BEES = new ModId("buzzier_bees");
+    public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
+
+    public static final ModResource ZIRCONIA = CAVERNS_AND_CHASMS.resource("zirconia");
+    public static final ModResource FOUR_LEAF_CLOVER = BUZZIER_BEES.resource("four_leaf_clover");
+
+
+
     public record ModId(String id) {
         public boolean loaded() {
             return ModList.get().isLoaded(id);
@@ -43,6 +51,11 @@ public class Consts {
 
         public Item item() {
             return RegUtil.item(loc);
+        }
+
+        public Item itemOr(Item other) {
+            Item item = item();
+            return item == null ? other : item;
         }
 
         public Block block() {

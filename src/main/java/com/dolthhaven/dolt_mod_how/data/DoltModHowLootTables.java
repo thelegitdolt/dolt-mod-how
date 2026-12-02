@@ -6,7 +6,6 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.util.ProblemReporter;
@@ -27,7 +26,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.ALPHACENE_PATH;
 import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.WAX_BLOCK;
 
 
@@ -54,7 +52,6 @@ public class DoltModHowLootTables extends LootTableProvider {
         @Override
         protected void generate() {
             this.dropSelf(WAX_BLOCK.get());
-            this.dropOther(ALPHACENE_PATH.get(), Blocks.DIRT);
         }
 
         @Override

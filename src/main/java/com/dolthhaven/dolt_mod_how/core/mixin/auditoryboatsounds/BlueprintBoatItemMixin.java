@@ -18,8 +18,8 @@ public class BlueprintBoatItemMixin extends Item {
     }
 
     @ModifyVariable(method = "use",
-    at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z", shift = At.Shift.AFTER
-            ))
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z", shift = At.Shift.AFTER
+            ), name = "boat")
     private Boat DoltModHow$BluePrintBoatPlaceSound(Boat boat, Level level) {
         level.playSound(null, boat, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f + level.random.nextFloat() * 0.4F);
         return boat;

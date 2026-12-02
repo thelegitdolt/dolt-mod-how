@@ -1,14 +1,10 @@
 package com.dolthhaven.dolt_mod_how.core.mixin.vanilla;
 
-import com.dolthhaven.dolt_mod_how.core.DMHConfig;
-import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,18 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FlowerPotBlock.class)
 public class FlowerPotMixin {
-    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setItemInHand(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V"))
-    private void DoltModHow$FlowerPotPutStuffBack(Player instance, InteractionHand interactionHand, ItemStack itemStack, Operation<Void> original) {
-        if (DMHConfig.COMMON.lessAnnoyingItemReclaim.get()) {
-            DMHUtils.addToInvOrDrop(instance, itemStack);
-        }
-        else {
-            original.call(instance, interactionHand, itemStack);
-        }
-    }
-
-    @Inject(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;gameEvent(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/core/BlockPos;)V"))
-    private void DoltModHow$FlowerPotPlaySoundYay(BlockState p_53540_, Level level, BlockPos p_53542_, Player player, InteractionHand p_53544_, BlockHitResult result, CallbackInfoReturnable<InteractionResult> cir) {
-        level.playSound(player, result.getBlockPos(), SoundEvents.MOSS_PLACE, SoundSource.BLOCKS);
+    @Inject(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;gameEvent(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder;Lnet/minecraft/core/BlockPos;)V"))
+    private void DoltModHow$FlowerPotPlaySoundYay(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<ItemInteractionResult> cir) {
+        level.playSound(player, pos, SoundEvents.MOSS_PLACE, SoundSource.BLOCKS);
     }
 }

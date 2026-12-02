@@ -1,12 +1,12 @@
 package com.dolthhaven.dolt_mod_how.data.client.splash;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.teamabnormals.blueprint.client.screen.splash.Splash;
 
 public enum WMWSplash implements LevelNameSplash {
     INSTANCE;
 
-    public static final Codec<WMWSplash> CODEC = Codec.unit(INSTANCE);
+    public static final MapCodec<WMWSplash> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
     public String getGame() {
@@ -19,7 +19,7 @@ public enum WMWSplash implements LevelNameSplash {
     }
 
     @Override
-    public Codec<? extends Splash> codec() {
+    public MapCodec<? extends Splash> codec() {
         return CODEC;
     }
 

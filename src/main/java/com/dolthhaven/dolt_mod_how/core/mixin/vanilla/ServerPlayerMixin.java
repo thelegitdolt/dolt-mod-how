@@ -29,7 +29,7 @@ public abstract class ServerPlayerMixin {
         }
     }
 
-    @WrapOperation(method = "startSleepInBed", at = @At(value = "INVOKE",
+    @WrapOperation(method = "lambda$startSleepInBed$13", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"))
     private <T extends Entity> List<T> DoltCompat$NoMoreMonsterNearbyBS(Level instance, Class<T> aClass, AABB aabb, Predicate<LivingEntity> predicate, Operation<List<T>> original) {
         if (DMHConfig.COMMON.lessAnnoyingSleep.get() && aClass == Monster.class) {

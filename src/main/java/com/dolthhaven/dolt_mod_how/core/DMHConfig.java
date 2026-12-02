@@ -1,9 +1,8 @@
 package com.dolthhaven.dolt_mod_how.core;
 
 import com.teamabnormals.blueprint.core.annotations.ConfigKey;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
-import net.minecraftforge.fml.loading.FMLLoader;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class DMHConfig {
@@ -42,11 +41,10 @@ public class DMHConfig {
         public final ConfigValue<String> discToSpawnAfterJukeboxStruckWithLightning;
 
 
-
-        Common(ForgeConfigSpec.Builder builder) {
+        Common(ModConfigSpec.Builder builder) {
             builder.push("misc");
             lessAnnoyingItemReclaim = builder.comment("If interacting with blocks like Flower Pots and Amendment Placeable Books should put the item they contain into your inventory, thus merging with existing stacks, instead of adding it to your hand, which is EXTREMELY ANNOYING")
-                            .define("Less Annoying Item Reclaim", true);
+                    .define("Less Annoying Item Reclaim", true);
 
             hasRemovedHunger = builder.comment("Set this to true if you have, say, used Melancholic Hunger to remove hunger from your modpack and made food directly restore health")
                     .define("You are literally dolt", false);
@@ -82,7 +80,7 @@ public class DMHConfig {
 
             builder.push("Thunderstorm rates");
             thunderstormMultiplier = builder.comment("An inverse multiplier to how often thunderstorms should happen. If you put 1/3 here thunderstorms happen 3 times more often.")
-                            .define("Thunderstorm Multiplier", 0.75D);
+                    .define("Thunderstorm Multiplier", 0.75D);
             builder.pop();
 
             builder.push("End City");
@@ -147,32 +145,28 @@ public class DMHConfig {
         public final ConfigValue<Boolean> hidePotions;
 
 
-        Client(ForgeConfigSpec.Builder builder) {
+        Client(ModConfigSpec.Builder builder) {
             builder.push("emi");
             hidePotions = builder.comment("If some potions should be hidden from EMI.").define("Hide Potions", true);
             builder.pop();
         }
     }
 
-    public static final ForgeConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec COMMON_SPEC;
     public static final Common COMMON;
 
 
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
     public static final Client CLIENT;
 
 
     static {
-        final Pair<Common, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(Common::new);
+        final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Common::new);
         COMMON_SPEC = specPair.getRight();
         COMMON = specPair.getLeft();
 
-        Pair<Client, ForgeConfigSpec> clientSpecPair = new ForgeConfigSpec.Builder().configure(Client::new);
+        Pair<Client, ModConfigSpec> clientSpecPair = new ModConfigSpec.Builder().configure(Client::new);
         CLIENT_SPEC = clientSpecPair.getRight();
         CLIENT = clientSpecPair.getLeft();
-    }
-
-    private static boolean falseWhenShipped() {
-        return FMLLoader.isProduction();
     }
 }

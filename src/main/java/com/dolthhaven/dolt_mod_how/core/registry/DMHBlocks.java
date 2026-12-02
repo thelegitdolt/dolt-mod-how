@@ -11,20 +11,18 @@ import net.minecraft.world.level.block.DirtPathBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
-@Mod.EventBusSubscriber(modid = DoltModHow.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DMHBlocks {
-    public static final BlockSubRegistryHelper HELPER = DoltModHow.REGISTRY_HELPER.getBlockSubHelper();
+    public static final BlockSubRegistryHelper BLOCKS = DoltModHow.REGISTRY_HELPER.getBlockSubHelper();
 
-    public static final RegistryObject<Block> ALPHACENE_PATH = HELPER.createBlock("alphacene_path", () ->
+    // todo: add alphacene paths to lowdoltenuine
+
+    public static final DeferredBlock<Block> ALPHACENE_PATH = BLOCKS.createBlock("alphacene_path", () ->
             new DirtPathBlock(DMHBlockProps.ALPHACENE_PATH));
 
-    public static final RegistryObject<Block> WAX_BLOCK = HELPER.createBlock("wax_block",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.HONEYCOMB_BLOCK)));
-
-
+    public static final DeferredBlock<Block> WAX_BLOCK = BLOCKS.createBlock("wax_block",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEYCOMB_BLOCK)));
 
 
     public static class DMHBlockProps {

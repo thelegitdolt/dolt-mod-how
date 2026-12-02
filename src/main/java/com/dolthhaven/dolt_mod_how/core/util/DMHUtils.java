@@ -14,20 +14,13 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.function.Predicate;
 
-@SuppressWarnings("removal")
 public class DMHUtils {
-    public static final int NOT_TOOLBOX = 0;
-    public static final int SUCCESSFUL_SETTING = 1;
-    public static final int UNSUCCESSFUL_SETTING = 2;
-
     public static void addToInvOrDrop(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack)) {
             player.drop(stack, true);

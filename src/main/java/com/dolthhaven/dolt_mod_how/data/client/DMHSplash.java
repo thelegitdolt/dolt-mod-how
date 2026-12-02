@@ -4,7 +4,7 @@ import com.dolthhaven.dolt_mod_how.core.DoltModHow;
 import com.dolthhaven.dolt_mod_how.data.client.splash.AltverzSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.WMWSplash;
 import com.teamabnormals.blueprint.client.screen.splash.SplashProvider;
-import net.minecraftforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class DMHSplash extends SplashProvider {
     public DMHSplash(GatherDataEvent event) {

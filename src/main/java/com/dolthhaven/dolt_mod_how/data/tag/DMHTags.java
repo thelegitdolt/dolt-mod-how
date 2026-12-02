@@ -16,13 +16,6 @@ public class DMHTags {
     public static final TagKey<Block> CHANNELS_LIGHTNING = blockTag("channels_lightning");
     public static final TagKey<Block> MINEABLE_SHEARS = externalBlockTag("minecraft", "mineable/shear");
 
-    public static final TagKey<Item> LEATHER = itemTag("leather");
-
-    public static final TagKey<Item> SHEARS = externalItemTag("forge", "shears");
-
-    public static final TagKey<EntityType<?>> HOSTILE_MOUNTS = entityTag("hostile_mounts");
-    public static final TagKey<EntityType<?>> HUMANOID_ZOMBIES = entityTag("humanoid_zombies");
-
     public static final TagKey<MobEffect> GENEROSITY_CANNOT_SHARE = mobEffectTag("generosity_cannot_steal");
     public static final TagKey<MobEffect> MIMING_CANNOT_COPY = mobEffectTag("miming_cannot_copy");
 

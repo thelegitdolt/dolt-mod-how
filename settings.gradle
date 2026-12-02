@@ -1,6 +1,12 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven { url = 'https://maven.minecraftforge.net/' }
     }
+    plugins {
+        id 'org.jetbrains.kotlin.jvm' version '2.4.20'
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }

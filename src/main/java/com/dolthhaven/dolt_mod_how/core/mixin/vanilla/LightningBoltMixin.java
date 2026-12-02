@@ -2,6 +2,7 @@ package com.dolthhaven.dolt_mod_how.core.mixin.vanilla;
 
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
 import com.dolthhaven.dolt_mod_how.core.DoltModHow;
+import com.dolthhaven.dolt_mod_how.core.util.RegUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -60,7 +61,7 @@ public abstract class LightningBoltMixin extends Entity {
             return;
         }
 
-        Item item = ForgeRegistries.ITEMS.getValue(discLoc);
+        Item item = RegUtil.item(discLoc);
         if (!(item instanceof RecordItem)) {
             logError();
             return;

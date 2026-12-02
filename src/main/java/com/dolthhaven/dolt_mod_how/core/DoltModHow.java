@@ -50,6 +50,7 @@ public class DoltModHow {
         DMHLootModifiers.LOOT_MODIFIERS.register(bus);
 
         DMHMobEffects.MOB_EFFECTS.register(bus);
+        DMHParticles.PARTICLES.register(bus);
         DMHMobEffects.POTIONS.register(bus);
         DMHItems.ITEMS.register(bus);
         DMHBlocks.BLOCKS.register(bus);

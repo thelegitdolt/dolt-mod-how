@@ -33,11 +33,16 @@ public class Consts {
     public static final ModId BUZZIER_BEES = new ModId("buzzier_bees");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
 
+    public static final ModId MINECRAFT = new ModId("minecraft");
+
 
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId WINDSWEPT = new ModId("windswept");
     public static final ModId WILDER_FLOWERS = new ModId("wilderflowers");
+
+    public static final ModResource AWKWARD = MINECRAFT.resource("awkward");
+    public static final ModResource WATER_POTION = MINECRAFT.resource("water");
 
     public static final ModResource ZIRCONIA = CAVERNS_AND_CHASMS.resource("zirconia");
     public static final ModResource FOUR_LEAF_CLOVER = BUZZIER_BEES.resource("four_leaf_clover");

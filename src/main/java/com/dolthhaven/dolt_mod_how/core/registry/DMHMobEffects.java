@@ -28,14 +28,4 @@ public class DMHMobEffects {
             () -> new Potion("miming", new MobEffectInstance(MIMING)));
     public static final DeferredHolder<Potion, Potion> NORMAL_GENEROSITY = POTIONS.register("generosity",
             () -> new Potion("generosity", new MobEffectInstance(GENEROSITY)));
-
-    public static void registerBrewingRecipes() {
-        Item item = Consts.ZIRCONIA.itemOr(Items.SCULK);
-
-//        DataUtil.addMix(Potions.AWKWARD, item, NORMAL_MIMING.get());
-//        DataUtil.addMix(NORMAL_MIMING.get(), Items.GLOWSTONE_DUST, MIMING_STRONG.get());
-//
-//        DataUtil.addMix(NORMAL_MIMING.get(), Items.FERMENTED_SPIDER_EYE, NORMAL_GENEROSITY.get());
-//        DataUtil.addMix(MIMING_STRONG.get(), Items.FERMENTED_SPIDER_EYE, STRONG_GENEROSITY.get());
-    }
 }

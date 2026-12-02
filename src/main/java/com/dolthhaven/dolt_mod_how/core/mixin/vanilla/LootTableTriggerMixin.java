@@ -15,7 +15,7 @@ public class LootTableTriggerMixin {
     @Inject(method = "trigger", at = @At("HEAD"))
     private void hi(ServerPlayer player, ResourceKey<LootTable> lootTable, CallbackInfo ci) {
         if (player.getLuck() < 0 && lootTable.location().getPath().startsWith("chests/")) {
-            DMHCriteriaTriggers.GENERATE_LOOT_WITH_BAD_LUCK.trigger(player);
+            DMHCriteriaTriggers.GENERATE_LOOT_WITH_BAD_LUCK.get().trigger(player);
         }
     }
 }

@@ -1,5 +1,5 @@
-// 1.20.1	2026-10-22T22:00:59.903679	Recipes
-a6ef445be93c5af92d7367a8f93364ebef197d67 data/dolt_mod_how/advancements/recipes/building_blocks/wax_block.json
-7205ea8deff6b36e6c9b46dbebbbdac335b08df7 data/dolt_mod_how/advancements/recipes/misc/honeycomb.json
-08d3f29763326d8788113fa66cb32ad69bee3a94 data/dolt_mod_how/recipes/honeycomb.json
-ce7f06aaebdc7336b038360d640261539decd661 data/dolt_mod_how/recipes/wax_block.json
+// 1.21.1	2026-12-02T10:51:03.148103	Recipes
+bbae4ba73da7c8303f08e25bbabfdd3395d692dd data/dolt_mod_how/advancement/recipes/building_blocks/wax_block.json
+3972519bf6bc306b83ce43c25b68de6ffeb7c6bb data/dolt_mod_how/advancement/recipes/misc/honeycomb.json
+e6c813e12aa21b4348a312f3a37e50ac3976b212 data/dolt_mod_how/recipe/honeycomb.json
+d32e830ac1a56b496b0292575de32a33e19b8757 data/dolt_mod_how/recipe/wax_block.json

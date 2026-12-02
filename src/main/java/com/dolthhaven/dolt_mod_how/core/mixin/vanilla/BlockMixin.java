@@ -1,7 +1,9 @@
 package com.dolthhaven.dolt_mod_how.core.mixin.vanilla;
 
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
+import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
+import com.dolthhaven.dolt_mod_how.core.util.RegUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PinkPetalsBlock;
@@ -21,9 +23,9 @@ public class BlockMixin {
             return;
         }
 
-        ResourceLocation id =  DMHUtils.getBlockId(state.getBlock());
+        ResourceLocation id = RegUtil.blockId(state.getBlock());
         if (state.is(Blocks.MOSS_CARPET) || state.getBlock() instanceof PinkPetalsBlock ||
-               DMHUtils.Constants.SHOULD_MAKE_REPLACEABLE.contains(id)) {
+               Consts.SHOULD_MAKE_REPLACEABLE.contains(id)) {
             cir.setReturnValue(true);
         }
     }

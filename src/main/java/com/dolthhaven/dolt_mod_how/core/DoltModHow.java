@@ -1,12 +1,9 @@
 package com.dolthhaven.dolt_mod_how.core;
 
-import com.dolthhaven.dolt_mod_how.client.other.DMHClientCompat;
-import com.dolthhaven.dolt_mod_how.core.network.DMHPacketHandler;
 import com.dolthhaven.dolt_mod_how.core.other.DMHTrackedData;
 import com.dolthhaven.dolt_mod_how.core.other.DoltModHowDataUtil;
 import com.dolthhaven.dolt_mod_how.core.other.dispensers.DoltModHowDispensers;
 import com.dolthhaven.dolt_mod_how.core.registry.*;
-import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
 import com.dolthhaven.dolt_mod_how.data.DMHRecipes;
 import com.dolthhaven.dolt_mod_how.data.DoltModHowLootTables;
 import com.dolthhaven.dolt_mod_how.data.client.DMHBlockStatesGen;
@@ -29,7 +26,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.slf4j.Logger;
@@ -58,11 +54,8 @@ public class DoltModHow {
         DMHItems.ITEMS.register(bus);
         DMHBlocks.BLOCKS.register(bus);
 
-        REGISTRY_HELPER.register(bus);
-
         DMHTrackedData.registerTrackedData();
 
-        NeoForge.EVENT_BUS.register(this);
         SplashSerializers.register(rl("wmw"), WMWSplash.CODEC);
         SplashSerializers.register(rl("altverz"), AltverzSplash.CODEC);
 
@@ -70,10 +63,6 @@ public class DoltModHow {
     }
 
     private void dataSetup(GatherDataEvent event) {
-        if (!DMHUtils.Constants.runData()) {
-            return;
-        }
-
         DataGenerator dataGen = event.getGenerator();
         boolean includeServer = event.includeServer();
 
@@ -95,13 +84,12 @@ public class DoltModHow {
         event.enqueueWork(() -> {
             DoltModHowDispensers.registerDispenseBehavior();
             DoltModHowDataUtil.registerData();
-            DMHPacketHandler.register();
         });
     }
 
     private void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            DMHClientCompat.doCompat();
+//            DMHClientCompat.doCompat();
             DMHItems.setUpTabEditors();
         });
     }

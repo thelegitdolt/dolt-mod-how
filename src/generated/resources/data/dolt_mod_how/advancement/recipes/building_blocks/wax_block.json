@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:honeycomb"
-            ]
+            "items": "minecraft:honeycomb"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_honeycomb",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_honeycomb"
     ]
   ],
   "rewards": {
     "recipes": [
       "dolt_mod_how:wax_block"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

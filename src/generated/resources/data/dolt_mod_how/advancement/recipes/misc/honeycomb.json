@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "dolt_mod_how:wax_block"
-            ]
+            "items": "dolt_mod_how:wax_block"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_wax_block",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_wax_block"
     ]
   ],
   "rewards": {
     "recipes": [
       "dolt_mod_how:honeycomb"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

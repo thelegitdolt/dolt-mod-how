@@ -1,7 +1,7 @@
 package com.dolthhaven.dolt_mod_how.data.tag;
 
 import com.dolthhaven.dolt_mod_how.core.DoltModHow;
-import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
+import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -9,7 +9,6 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 
-import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.ALPHACENE_PATH;
 import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.WAX_BLOCK;
 import static net.minecraft.world.level.block.Blocks.*;
 
@@ -20,11 +19,8 @@ public class DMHBlockTags extends BlockTagsProvider {
 
     @Override
     public void addTags(HolderLookup.@NotNull Provider provider) {
-        this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ALPHACENE_PATH.get());
-
-
         this.tag(DMHTags.NO_XP_CROPS)
-                .addOptional(ResourceLocation.fromNamespaceAndPath(DMHUtils.Constants.FARMERS_DELIGHT, "tomatoes"));
+                .addOptional(Consts.FARMERS_DELIGHT.rl("tomatoes"));
 
         // todo: add to lowdoltenuine
 //        this.tag(ModTags.MINEABLE_WITH_KNIFE)

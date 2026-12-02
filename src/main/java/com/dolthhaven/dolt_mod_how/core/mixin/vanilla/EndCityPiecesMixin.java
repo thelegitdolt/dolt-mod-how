@@ -2,6 +2,7 @@ package com.dolthhaven.dolt_mod_how.core.mixin.vanilla;
 
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
 import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
+import com.dolthhaven.dolt_mod_how.core.util.RegUtil;
 import net.minecraft.ResourceLocationException;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -19,8 +20,8 @@ public class EndCityPiecesMixin {
         String newItem = DMHConfig.COMMON.replaceEndShipItem.get();
         if (newItem.equals("minecraft:elytra")) return item;
         try {
-            Item newNewItem = DMHUtils.getPotentialItem(ResourceLocation.tryParse(newItem));
-            if (newNewItem == null || newNewItem == Items.AIR) {
+            Item newNewItem = RegUtil.item(ResourceLocation.tryParse(newItem));
+            if (newNewItem == null) {
                 return item;
             } return newNewItem;
         }

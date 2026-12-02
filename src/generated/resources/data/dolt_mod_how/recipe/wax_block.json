@@ -12,7 +12,7 @@
     "###"
   ],
   "result": {
-    "item": "dolt_mod_how:wax_block"
-  },
-  "show_notification": true
+    "count": 1,
+    "id": "dolt_mod_how:wax_block"
+  }
 }

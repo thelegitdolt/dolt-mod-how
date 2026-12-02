@@ -29,8 +29,6 @@ public class DMHLoot {
             () -> new LootItemConditionType(new TrichotomyLootCondition.Serializer()));
 
 
-
-
     public static final RegistryObject<Codec<? extends IGlobalLootModifier>> DROP_SELF = LOOT_MODIFIERS.register("drop_self", DropSelfLootModifier.CODEC);
     public static final RegistryObject<Codec<? extends IGlobalLootModifier>> REMOVE_ITEM = LOOT_MODIFIERS.register("remove_item", RemoveItemLootModifier.CODEC);
     public static final RegistryObject<Codec<? extends IGlobalLootModifier>> LUCK = LOOT_MODIFIERS.register("luck", LuckModifier.CODEC);

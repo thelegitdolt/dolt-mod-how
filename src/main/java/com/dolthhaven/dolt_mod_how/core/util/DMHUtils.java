@@ -4,55 +4,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.function.Predicate;
 
 public class DMHUtils {
-    public static void addToInvOrDrop(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) {
-            player.drop(stack, true);
-        }
-    }
-
-    public static @Nullable Item getPotentialItem(ResourceLocation loc) {
-        Item item = ForgeRegistries.ITEMS.getValue(loc);
-        if (item == Items.AIR) {
-            return null;
-        }
-        return item;
-    }
-
-    public static @Nullable Item getPotentialItem(String path, String name) {
-        return getPotentialItem(new ResourceLocation(path, name));
-    }
-
-
-    public static @Nullable Block getPotentialBlock(ResourceLocation loc) {
-        Block block = ForgeRegistries.BLOCKS.getValue(loc);
-        return block == Blocks.AIR ? null : block;
-    }
-
-    public static @NotNull Fluid getFluidOrWater(ResourceLocation location) {
-        Fluid fluid = ForgeRegistries.FLUIDS.getValue(location);
-        return fluid != null ? fluid: Fluids.WATER;
-    }
-
-    public static ResourceLocation getBlockId(Block block) {
-        return ForgeRegistries.BLOCKS.getKey(block);
-    }
 
     public static class Constants {
         public static final String ALEXS_CAVES = "alexscaves";

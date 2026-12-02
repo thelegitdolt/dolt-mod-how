@@ -47,10 +47,9 @@ public class DoltModHow {
     public static final RegistryHelper REGISTRY_HELPER = new RegistryHelper(MOD_ID);
 
 
-    public DoltModHow(IEventBus bus, ModLoadingContext context, ModContainer container) {
+    public DoltModHow(IEventBus bus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, DMHConfig.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, DMHConfig.CLIENT_SPEC);
-
         bus.addListener(this::dataSetup);
         bus.addListener(this::commonSetup);
         bus.addListener(this::clientSetup);

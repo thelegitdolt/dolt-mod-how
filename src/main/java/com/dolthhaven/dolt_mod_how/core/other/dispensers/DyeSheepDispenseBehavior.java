@@ -1,21 +1,17 @@
 package com.dolthhaven.dolt_mod_how.core.other.dispensers;
 
-import com.dolthhaven.dolt_mod_how.core.util.DMHUtils;
+import com.dolthhaven.dolt_mod_how.core.util.RegUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -45,8 +41,8 @@ public class DyeSheepDispenseBehavior {
         return new OptionalDispenseItemBehavior() {
             @Override
             protected @NotNull ItemStack execute(@NotNull BlockSource source, @NotNull ItemStack stack) {
-                BlockPos affectPos = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
-                Level level = source.getLevel();
+                BlockPos affectPos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+                Level level = source.level();
                 List<Sheep> sheeps = level.getEntitiesOfClass(Sheep.class, new AABB(affectPos), (sheepie) -> !sheepie.getColor().equals(dye));
                 if (!sheeps.isEmpty()) {
                     for (Sheep sheep : sheeps) {
@@ -62,12 +58,9 @@ public class DyeSheepDispenseBehavior {
     }
 
     private static Item getDye(String dye) {
-        Item item = DMHUtils.getPotentialItem("minecraft", dye + "_dye");
-        if (item == Items.AIR || item == null) {
-            item = DMHUtils.getPotentialItem("dye_depot", dye + "_dye");
-            if (item == Items.AIR || item == null) {
-                return null;
-            } else return item;
-        } else return item;
+        Item item = RegUtil.item("minecraft", dye + "_dye");
+        if (item == null) {
+            item = RegUtil.item("dye_depot", dye + "_dye");
+        } return item;
     }
 }

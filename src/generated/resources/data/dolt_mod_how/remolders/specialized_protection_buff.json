@@ -1,0 +1,43 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "effects[\"minecraft:damage_protection\"]",
+    "value": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:lookup",
+            "fallback": 1.0,
+            "values": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "requirements": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "expected": false,
+                "id": "minecraft:bypasses_invulnerability"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "selector": {
+    "type": "names",
+    "config": [
+      "minecraft:enchantment/blast_protection",
+      "minecraft:enchantment/fire_protection",
+      "minecraft:enchantment/projectile_protection"
+    ]
+  }
+}

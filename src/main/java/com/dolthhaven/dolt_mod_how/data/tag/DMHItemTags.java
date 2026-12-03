@@ -8,7 +8,6 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
 
-@SuppressWarnings("removal")
 public class DMHItemTags extends ItemTagsProvider {
     public DMHItemTags(GatherDataEvent event, BlockTagsProvider blockTags) {
         super(event.getGenerator().getPackOutput(),

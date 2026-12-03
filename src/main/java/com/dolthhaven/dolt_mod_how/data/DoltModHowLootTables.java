@@ -30,7 +30,6 @@ import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.WAX_BLOCK;
 
 
 public class DoltModHowLootTables extends LootTableProvider {
-
     public DoltModHowLootTables(GatherDataEvent event) {
         super(event.getGenerator().getPackOutput(), BuiltInLootTables.all(), ImmutableList.of(
                 new LootTableProvider.SubProviderEntry(BlockLoot::new, LootContextParamSets.BLOCK)

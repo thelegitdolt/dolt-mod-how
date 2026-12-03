@@ -45,6 +45,7 @@ public class DoltModHow {
         DMHConditions.CONDITIONS.register(bus);
         DMHLootConditions.LOOT_CONDITIONS.register(bus);
         DMHLootModifiers.LOOT_MODIFIERS.register(bus);
+        DMHDataComponents.DATA_COMPONENTS.register(bus);
 
         DMHMobEffects.MOB_EFFECTS.register(bus);
         DMHParticles.PARTICLES.register(bus);

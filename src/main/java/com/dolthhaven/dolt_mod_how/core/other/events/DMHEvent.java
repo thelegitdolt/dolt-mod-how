@@ -1,5 +1,6 @@
 package com.dolthhaven.dolt_mod_how.core.other.events;
 
+import com.dolthhaven.dolt_mod_how.common.item.RecoveryCompassItem;
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
 import com.dolthhaven.dolt_mod_how.core.DoltModHow;
 import com.dolthhaven.dolt_mod_how.core.registry.DMHMobEffects;
@@ -11,7 +12,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
@@ -118,6 +121,7 @@ public class DMHEvent {
                 } else if (state.is(DMHTags.RARE_ORES)) {
                     exp = RARE_ORE.sample(level.getRandom());
                 }
+
                 // remove xp when silk touch is used
                 exp = EnchantmentHelper.processBlockExperience(level, stack, exp);
                 event.setDroppedExperience(exp);
@@ -156,7 +160,7 @@ public class DMHEvent {
             }
         }
     }
-//
+
 //    @SubscribeEvent
 //    public static void entitySpawnEvent(MobSpawnEvent.FinalizeSpawn event) {
 ////        if (ModList.get().isLoaded(DMHUtils.Constants.FTGU) && DMHConfig.COMMON.doltChargedCreeperTweaks.get()) {

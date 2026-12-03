@@ -44,6 +44,9 @@ public class DoltModHow {
 
         DMHConditions.CONDITIONS.register(bus);
         DMHLootConditions.LOOT_CONDITIONS.register(bus);
+        DMHEnchantmentEffectComponents.ENCHANTMENT_COMPONENT_TYPES.register(bus);
+        DMHEnchantmentEffects.ENTITY_EFFECTS.register(bus);
+
         DMHLootModifiers.LOOT_MODIFIERS.register(bus);
         DMHDataComponents.DATA_COMPONENTS.register(bus);
 

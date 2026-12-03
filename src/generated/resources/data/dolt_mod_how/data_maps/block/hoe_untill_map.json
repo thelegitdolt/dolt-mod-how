@@ -1,0 +1,23 @@
+{
+  "values": {
+    "farmersdelight:rich_soil_farmland": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmersdelight"
+        }
+      ],
+      "neoforge:value": "farmersdelight:rich_soil"
+    },
+    "minecraft:farmland": "minecraft:dirt",
+    "supplementaries:raked_gravel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "supplementaries"
+        }
+      ],
+      "neoforge:value": "minecraft:gravel"
+    }
+  }
+}

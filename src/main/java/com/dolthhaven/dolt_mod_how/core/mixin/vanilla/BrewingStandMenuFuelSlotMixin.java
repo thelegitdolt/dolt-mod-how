@@ -8,7 +8,12 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "net.minecraft.world.inventory.BrewingStandMenu.FuelSlot")
 public class BrewingStandMenuFuelSlotMixin {
     @ModifyReturnValue(method = "mayPlace", at = @At("RETURN"))
-    private boolean hi(boolean original) {
+    private boolean noMoreFuelYeah(boolean original) {
         return !DMHConfig.COMMON.brewingUnbloating.get();
+    }
+
+    @ModifyReturnValue(method = "mayPlaceItem", at = @At("RETURN"))
+    private static boolean noMoreBlazePowderFuel(boolean original) {
+        return DMHConfig.COMMON.brewingUnbloating.get() ? false : original;
     }
 }

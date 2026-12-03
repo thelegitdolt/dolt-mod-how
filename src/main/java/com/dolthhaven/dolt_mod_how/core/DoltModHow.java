@@ -11,10 +11,7 @@ import com.dolthhaven.dolt_mod_how.data.client.DMHItemModelsGen;
 import com.dolthhaven.dolt_mod_how.data.client.DMHSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.AltverzSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.WMWSplash;
-import com.dolthhaven.dolt_mod_how.data.tag.DMHBlockTags;
-import com.dolthhaven.dolt_mod_how.data.tag.DMHEntityTags;
-import com.dolthhaven.dolt_mod_how.data.tag.DMHItemTags;
-import com.dolthhaven.dolt_mod_how.data.tag.DMHMobEffectTags;
+import com.dolthhaven.dolt_mod_how.data.tag.*;
 import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.client.screen.splash.SplashSerializers;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
@@ -72,6 +69,7 @@ public class DoltModHow {
         dataGen.addProvider(includeServer, new DMHItemTags(event, taggies));
         dataGen.addProvider(includeServer, new DMHEntityTags(event));
         dataGen.addProvider(includeServer, new DMHMobEffectTags(event));
+        dataGen.addProvider(includeServer, new DMHDatamapProvider(event));
         dataGen.addProvider(includeServer, new DoltModHowLootTables(event));
         dataGen.addProvider(includeServer, new DMHRecipes(event));
 

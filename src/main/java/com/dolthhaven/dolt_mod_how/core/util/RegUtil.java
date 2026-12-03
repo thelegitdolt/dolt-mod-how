@@ -3,6 +3,7 @@ package com.dolthhaven.dolt_mod_how.core.util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -40,6 +41,10 @@ public class RegUtil {
 
     public static Holder<Block> blockHolder(ResourceLocation location) {
         return BuiltInRegistries.BLOCK.getHolder(location).orElse(null);
+    }
+
+    public static Holder<SoundEvent> soundHolder(ResourceLocation location) {
+        return BuiltInRegistries.SOUND_EVENT.getHolder(location).orElse(null);
     }
 
     public static Block blockOrSlop(ResourceLocation location) {

@@ -16,6 +16,6 @@ public class DMHEnchantmentEffectComponents {
             Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, DoltModHow.MOD_ID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetedConditionalEffect<EnchantmentEntityEffect>>>> KILLED_MOB = ENCHANTMENT_COMPONENT_TYPES
-            .registerComponentType("knife_bonus_damage", builder ->
+            .registerComponentType("killed_mob", builder ->
                     builder.persistent(TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf()));
 }

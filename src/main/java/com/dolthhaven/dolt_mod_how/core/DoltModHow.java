@@ -5,6 +5,7 @@ import com.dolthhaven.dolt_mod_how.core.other.DoltModHowDataUtil;
 import com.dolthhaven.dolt_mod_how.core.other.dispensers.DoltModHowDispensers;
 import com.dolthhaven.dolt_mod_how.core.registry.*;
 import com.dolthhaven.dolt_mod_how.data.DMHRecipes;
+import com.dolthhaven.dolt_mod_how.data.DMHDataRemolders;
 import com.dolthhaven.dolt_mod_how.data.DoltModHowLootTables;
 import com.dolthhaven.dolt_mod_how.data.client.DMHBlockStatesGen;
 import com.dolthhaven.dolt_mod_how.data.client.DMHItemModelsGen;
@@ -72,6 +73,7 @@ public class DoltModHow {
         dataGen.addProvider(includeServer, taggies);
         dataGen.addProvider(includeServer, new DMHItemTags(event, taggies));
         dataGen.addProvider(includeServer, new DMHEntityTags(event));
+        dataGen.addProvider(includeServer, new DMHDataRemolders(event));
         dataGen.addProvider(includeServer, new DMHMobEffectTags(event));
         dataGen.addProvider(includeServer, new DMHDatamapProvider(event));
         dataGen.addProvider(includeServer, new DoltModHowLootTables(event));

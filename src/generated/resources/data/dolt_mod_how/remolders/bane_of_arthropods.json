@@ -1,0 +1,86 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "effects[\"dolt_mod_how:killed_mob\"]",
+    "value": [
+      {
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "dolt_mod_how:remove_effect",
+              "toRemove": "minecraft:poison"
+            },
+            {
+              "type": "minecraft:play_sound",
+              "pitch": 1.0,
+              "sound": {
+                "sound_id": "minecraft:entity.allay.hurt"
+              },
+              "volume": 5.0
+            }
+          ]
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "type": "#minecraft:sensitive_to_bane_of_arthropods"
+          }
+        }
+      },
+      {
+        "affected": "victim",
+        "effect": {
+          "type": "dolt_mod_how:spawn_many_particles",
+          "particle": {
+            "horizontal_position": {
+              "type": "in_bounding_box"
+            },
+            "horizontal_velocity": {
+              "movement_scale": -0.2
+            },
+            "particle": {
+              "type": "dolt_mod_how:poison_heart"
+            },
+            "speed": 1.0,
+            "vertical_position": {
+              "type": "entity_position",
+              "offset": 0.5
+            },
+            "vertical_velocity": {
+              "base": 0.1
+            }
+          },
+          "repeat": 5.0
+        },
+        "enchanted": "attacker",
+        "requirements": {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type": "#minecraft:sensitive_to_bane_of_arthropods"
+              }
+            },
+            {
+              "condition": "minecraft:entity_properties",
+              "entity": "attacker",
+              "predicate": {
+                "effects": {
+                  "minecraft:poison": {}
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "selector": "minecraft:enchantment/bane_of_arthropods"
+}

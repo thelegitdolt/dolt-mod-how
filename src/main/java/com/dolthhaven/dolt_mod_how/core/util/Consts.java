@@ -48,6 +48,8 @@ public class Consts {
     public static final ModResource CHEERY_WILDFLOWERS = WILDER_FLOWERS.resource("cheery_wildflowers");
     public static final ModResource HOPEFUL_WILDFLOWERS = WILDER_FLOWERS.resource("hopeful_wildflowers");
 
+    public static final ModResource ALLAY_HURT_SOUND = MINECRAFT.resource("entity.allay.hurt");
+
     //fd
     public static final ModResource RICH_SOIL_FARMLAND = FARMERS_DELIGHT.resource("rich_soil_farmland");
     public static final ModResource RICH_SOIL = FARMERS_DELIGHT.resource("rich_soil");

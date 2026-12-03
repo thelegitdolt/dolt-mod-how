@@ -22,22 +22,24 @@ public class DMHEnchantmentEvents {
             LivingEntity victim = event.getEntity();
             ItemStack stack = killer.getWeaponItem();
             EnchantmentHelper.runIterationOnItem(stack, EquipmentSlot.MAINHAND, killer, (enchant, enchantLevel, itemInUse) -> {
-                doOnKillEffectWithItemSource(world, victim, event.getSource(), stack);
+                doOnKillEffectWithItemSource(world, killer, victim, event.getSource(), stack);
             });
         }
     }
 
-    public static void doOnKillEffectWithItemSource(ServerLevel level, LivingEntity entity, DamageSource damageSource, ItemStack stackSource) {
+    public static void doOnKillEffectWithItemSource(ServerLevel level, LivingEntity killer, LivingEntity victim, DamageSource damageSource, ItemStack stackSource) {
         if (stackSource != null) {
-            EnchantmentHelper.runIterationOnEquipment(entity, (enchant, enchantLevel, enchantedItem) ->
-                    doKilledMob(enchant.value(), level, enchantLevel, enchantedItem, EnchantmentTarget.VICTIM, entity, damageSource));
+            EnchantmentHelper.runIterationOnItem(stackSource, EquipmentSlot.MAINHAND, killer, (enchant, enchantLevel, enchantedItem) -> {
+                doKilledMob(enchant.value(), level, enchantLevel, enchantedItem, EnchantmentTarget.VICTIM, victim, damageSource);
+                doKilledMob(enchant.value(), level, enchantLevel, enchantedItem, EnchantmentTarget.ATTACKER, victim, damageSource);
+            });
         }
     }
 
-    public static void doKilledMob(Enchantment enchantment, ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, EnchantmentTarget target, Entity entity, DamageSource damageSource) {
+    public static void doKilledMob(Enchantment enchantment, ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, EnchantmentTarget target, Entity victim, DamageSource damageSource) {
         for (TargetedConditionalEffect<EnchantmentEntityEffect> effects : enchantment.getEffects(DMHEnchantmentEffectComponents.KILLED_MOB.get())) {
             if (target == effects.affected()) {
-                Enchantment.doPostAttack(effects, level, enchantmentLevel, item, entity, damageSource);
+                Enchantment.doPostAttack(effects, level, enchantmentLevel, item, victim, damageSource);
             }
         }
     }

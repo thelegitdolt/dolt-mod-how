@@ -85,28 +85,6 @@ public class DMHEvent {
         });
     }
 
-//    @SubscribeEvent
-//    public static void removePoisonIfPlayerKillsArthropodWithBOA(LivingDeathEvent event) {
-//        Entity entity = event.getEntity();
-//
-//        if (entity.level() instanceof ServerLevel SL && event.getSource().getEntity() instanceof LivingEntity attacker) {
-//
-//            boolean shouldRemovePoison = attacker.hasEffect(MobEffects.POISON)
-//                    && attacker.getItemInHand(MAIN_HAND).getAllEnchantments().containsKey(Enchantments.BANE_OF_ARTHROPODS)
-//                    && event.getEntity().getType().is(EntityTypeTags.ARTHROPOD);
-//
-//            if (shouldRemovePoison) {
-//                attacker.removeEffect(MobEffects.POISON);
-//                for (int i = 0; i < 7; i++) {
-//                    SL.sendParticles(DMHParticles.POISON_HEART.get(), attacker.getRandomX(0.5f), attacker.getRandomY(), attacker.getRandomZ(0.5), 1,
-//                            0, 0, 0, 0);
-//                    ;
-//                }
-//                SL.playSound(attacker, attacker.getOnPos(), SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.PLAYERS, 1.0f, 1.0f);
-//            }
-//        }
-//    }
-//
     @SubscribeEvent
     public static void onPlayerBreakOreEvent(BlockDropsEvent event) {
         if (DMHConfig.COMMON.doMetalOresDropXP.get() && event.getLevel() instanceof ServerLevel level && event.getBreaker() instanceof Player player) {

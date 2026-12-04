@@ -43,7 +43,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.add;
+import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.*;
 import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.target;
 import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.value;
 
@@ -70,20 +70,24 @@ public class DMHDataRemolders extends RemolderProvider {
                                 new AddValue(LevelBasedValue.lookup(List.of(0f, 0f, 1f, 1f), new LevelBasedValue.Constant(1.0f))),
                                 Optional.of(DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY))).build()
                         ))));
-
     }
 
+    @SafeVarargs
     private static NamesResourceSelector path(ResourceKey<Enchantment>... enchantKey) {
         return new NamesResourceSelector(Arrays.stream(enchantKey).map(key -> key.location().withPrefix("enchantment/")).collect(Collectors.toSet()));
     }
 
     private static Remolder addEffect(DataComponentType<?> data, TargetedConditionalEffect<EnchantmentEntityEffect>... effect) {
-        return add(target("effects[%s]".formatted(quote(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE.getKey(data).toString()))),
+        return add(target("effects[%s]".formatted(quote(id(data)))),
                 value(List.of(effect), TargetedConditionalEffect.codec(EnchantmentEntityEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf()));
     }
 
+    private static String id(DataComponentType<?> data) {
+        return BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE.getKey(data).toString();
+    }
+
     private static Remolder addEffect(DataComponentType<?> data, ConditionalEffect<EnchantmentValueEffect>... effect) {
-        return add(target("effects[%s]".formatted(quote(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE.getKey(data).toString()))),
+        return add(target("effects[%s]".formatted(quote(id(data)))),
                 value(List.of(effect), ConditionalEffect.codec(EnchantmentValueEffect.CODEC, LootContextParamSets.ENCHANTED_DAMAGE).listOf())
         );
     }

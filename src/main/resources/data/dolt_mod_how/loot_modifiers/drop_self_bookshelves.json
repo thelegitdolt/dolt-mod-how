@@ -6,7 +6,7 @@
       "blockTags": [
         "blueprint:wooden_bookshelves",
         "blueprint:wooden_chiseled_bookshelves",
-        "forge:bookshelves",
+        "neoforge:bookshelves",
         "blueprint:wooden_chiseled_bookshelves"
       ]
     },

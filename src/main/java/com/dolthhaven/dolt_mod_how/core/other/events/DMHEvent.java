@@ -2,6 +2,7 @@ package com.dolthhaven.dolt_mod_how.core.other.events;
 
 import com.dolthhaven.dolt_mod_how.client.DoltCommand;
 import com.dolthhaven.dolt_mod_how.client.ICommand;
+import com.dolthhaven.dolt_mod_how.client.LevelNameCommand;
 import com.dolthhaven.dolt_mod_how.client.OpenFolderCommand;
 import com.dolthhaven.dolt_mod_how.common.item.RecoveryCompassItem;
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
@@ -82,6 +83,7 @@ public class DMHEvent {
     public static void onCommandsRegister(RegisterCommandsEvent event) {
         OpenFolderCommand.register(event.getDispatcher());
         ICommand.register(event.getDispatcher(), event.getBuildContext());
+        LevelNameCommand.register(event.getDispatcher());
     }
 
     private static boolean is(Holder<Potion> potionHolder, Consts.ModResource loc) {

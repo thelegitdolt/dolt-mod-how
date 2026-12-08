@@ -24,7 +24,7 @@ public class Consts {
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
 
     public static final ModId MINECRAFT = new ModId("minecraft");
-
+    public static final ModId OPENLOADER = new ModId("openloader");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId SUPPLEMENTARIES = new ModId("supplementaries");
@@ -48,7 +48,6 @@ public class Consts {
     public static final ModResource CHEERY_WILDFLOWERS = WILDER_FLOWERS.resource("cheery_wildflowers");
     public static final ModResource HOPEFUL_WILDFLOWERS = WILDER_FLOWERS.resource("hopeful_wildflowers");
 
-    public static final ModResource ALLAY_HURT_SOUND = MINECRAFT.resource("entity.allay.hurt");
 
     //fd
     public static final ModResource RICH_SOIL_FARMLAND = FARMERS_DELIGHT.resource("rich_soil_farmland");

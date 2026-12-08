@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class DMHLootModifiers {
-    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS.registry(), DoltModHow.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.GLOBAL_LOOT_MODIFIER_SERIALIZERS, DoltModHow.MOD_ID);
 
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, ?> DROP_SELF = LOOT_MODIFIERS.register("drop_self", DropSelfLootModifier.CODEC);
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, ?> REMOVE_ITEM = LOOT_MODIFIERS.register("remove_item", RemoveItemLootModifier.CODEC);

@@ -1,5 +1,8 @@
 package com.dolthhaven.dolt_mod_how.core.other.events;
 
+import com.dolthhaven.dolt_mod_how.client.DoltCommand;
+import com.dolthhaven.dolt_mod_how.client.ICommand;
+import com.dolthhaven.dolt_mod_how.client.OpenFolderCommand;
 import com.dolthhaven.dolt_mod_how.common.item.RecoveryCompassItem;
 import com.dolthhaven.dolt_mod_how.core.DMHConfig;
 import com.dolthhaven.dolt_mod_how.core.DoltModHow;
@@ -28,6 +31,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -72,6 +76,12 @@ public class DMHEvent {
             }
         }
         recipes.addMix(Potions.WATER, Items.POISONOUS_POTATO, Potions.MUNDANE);
+    }
+
+    @SubscribeEvent
+    public static void onCommandsRegister(RegisterCommandsEvent event) {
+        OpenFolderCommand.register(event.getDispatcher());
+        ICommand.register(event.getDispatcher(), event.getBuildContext());
     }
 
     private static boolean is(Holder<Potion> potionHolder, Consts.ModResource loc) {

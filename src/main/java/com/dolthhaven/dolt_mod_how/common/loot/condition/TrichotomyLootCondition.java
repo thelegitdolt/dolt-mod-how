@@ -22,9 +22,9 @@ import java.util.List;
 @MethodsReturnNonnullByDefault
 public record TrichotomyLootCondition(List<Holder<Block>> blocks, List<TagKey<Block>> blockTags, List<Holder<Block>> exclude) implements LootItemCondition {
     public static final MapCodec<TrichotomyLootCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            RegistryFixedCodec.create(Registries.BLOCK).listOf().fieldOf("blocks").forGetter(TrichotomyLootCondition::blocks),
-            TagKey.codec(Registries.BLOCK).listOf().fieldOf("blockTags").forGetter(TrichotomyLootCondition::blockTags),
-            RegistryFixedCodec.create(Registries.BLOCK).listOf().fieldOf("exclude").forGetter(TrichotomyLootCondition::exclude)
+            RegistryFixedCodec.create(Registries.BLOCK).listOf().optionalFieldOf("blocks", List.of()).forGetter(TrichotomyLootCondition::blocks),
+            TagKey.codec(Registries.BLOCK).listOf().optionalFieldOf("blockTags", List.of()).forGetter(TrichotomyLootCondition::blockTags),
+            RegistryFixedCodec.create(Registries.BLOCK).listOf().optionalFieldOf("exclude", List.of()).forGetter(TrichotomyLootCondition::exclude)
     ).apply(inst, TrichotomyLootCondition::new));
 
     @Override
@@ -47,7 +47,7 @@ public record TrichotomyLootCondition(List<Holder<Block>> blocks, List<TagKey<Bl
                     }
                 }
 
-                if (blocks().contains(state.getBlockHolder())) {
+                if (blocks().contains(block)) {
                     return true;
                 }
             }

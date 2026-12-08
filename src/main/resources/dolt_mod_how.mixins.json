@@ -20,7 +20,6 @@
     "vanilla.FlowerPotMixin",
     "vanilla.LightningBoltMixin",
     "vanilla.LivingEntityMixin",
-    "vanilla.LootTableTriggerMixin",
     "vanilla.NoteBlockMixin",
     "vanilla.ServerLevelMixin",
     "vanilla.ServerPlayerMixin",

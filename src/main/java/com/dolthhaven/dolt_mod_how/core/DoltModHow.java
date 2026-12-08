@@ -4,11 +4,13 @@ import com.dolthhaven.dolt_mod_how.core.other.DMHTrackedData;
 import com.dolthhaven.dolt_mod_how.core.other.DoltModHowDataUtil;
 import com.dolthhaven.dolt_mod_how.core.other.dispensers.DoltModHowDispensers;
 import com.dolthhaven.dolt_mod_how.core.registry.*;
+import com.dolthhaven.dolt_mod_how.data.DMHAdvancements;
 import com.dolthhaven.dolt_mod_how.data.DMHRecipes;
 import com.dolthhaven.dolt_mod_how.data.DMHDataRemolders;
 import com.dolthhaven.dolt_mod_how.data.DoltModHowLootTables;
 import com.dolthhaven.dolt_mod_how.data.client.DMHBlockStatesGen;
 import com.dolthhaven.dolt_mod_how.data.client.DMHItemModelsGen;
+import com.dolthhaven.dolt_mod_how.data.client.DMHLangProvider;
 import com.dolthhaven.dolt_mod_how.data.client.DMHSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.AltverzSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.WMWSplash;
@@ -17,6 +19,7 @@ import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.client.screen.splash.SplashSerializers;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -53,6 +56,7 @@ public class DoltModHow {
 
         DMHMobEffects.MOB_EFFECTS.register(bus);
         DMHParticles.PARTICLES.register(bus);
+        DMHCriteriaTriggers.TRIGGERS.register(bus);
         DMHMobEffects.POTIONS.register(bus);
         DMHItems.ITEMS.register(bus);
         DMHBlocks.BLOCKS.register(bus);
@@ -63,6 +67,10 @@ public class DoltModHow {
         SplashSerializers.register(rl("altverz"), AltverzSplash.CODEC);
 
         NeoForgeMod.enableMilkFluid();
+    }
+
+    public static Component translatable(String s) {
+        return Component.translatable(s.formatted(MOD_ID));
     }
 
     private void dataSetup(GatherDataEvent event) {
@@ -77,10 +85,12 @@ public class DoltModHow {
         dataGen.addProvider(includeServer, new DMHMobEffectTags(event));
         dataGen.addProvider(includeServer, new DMHDatamapProvider(event));
         dataGen.addProvider(includeServer, new DoltModHowLootTables(event));
+        dataGen.addProvider(includeServer, DMHAdvancements.create(event, event.getLookupProvider()));
         dataGen.addProvider(includeServer, new DMHRecipes(event));
 
         boolean includeClient = event.includeClient();
         dataGen.addProvider(includeClient, new DMHBlockStatesGen(event));
+        dataGen.addProvider(includeClient, new DMHLangProvider(event));
         dataGen.addProvider(includeClient, new DMHItemModelsGen(event));
         dataGen.addProvider(includeClient, new DMHSplash(event));
     }
@@ -94,7 +104,6 @@ public class DoltModHow {
 
     private void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-//            DMHClientCompat.doCompat();
             DMHItems.setUpTabEditors();
         });
     }

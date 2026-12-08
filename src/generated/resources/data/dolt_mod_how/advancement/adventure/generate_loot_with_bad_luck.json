@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "do_bad_luck": {
+      "trigger": "dolt_mod_how:generate_loot_with_bad_luck"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.dolt_mod_how.adventure.generate_loot_with_bad_luck.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.dolt_mod_how.adventure.generate_loot_with_bad_luck.title"
+    }
+  },
+  "requirements": [
+    [
+      "do_bad_luck"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

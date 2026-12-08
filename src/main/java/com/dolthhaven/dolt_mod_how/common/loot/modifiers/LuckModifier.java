@@ -1,5 +1,6 @@
 package com.dolthhaven.dolt_mod_how.common.loot.modifiers;
 
+import com.dolthhaven.dolt_mod_how.core.registry.DMHCriteriaTriggers;
 import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.MapCodec;
@@ -10,14 +11,17 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -56,6 +60,10 @@ public class LuckModifier extends LootModifier {
 
 
             if (luck < 0) {
+                if (ctx.getParam(LootContextParams.THIS_ENTITY) instanceof ServerPlayer serverPlayer && ctx.getQueriedLootTableId().getPath().startsWith("chests/")) {
+                    DMHCriteriaTriggers.GENERATE_LOOT_WITH_BAD_LUCK.get().trigger(serverPlayer);
+                }
+
                 for (int i = 0; i < weightedRound(-luck, random); i++) {
                     if (generatedLoot.isEmpty()) return generatedLoot;
                     ItemStack removedStack = generatedLoot.remove(random.nextInt(lootSize));

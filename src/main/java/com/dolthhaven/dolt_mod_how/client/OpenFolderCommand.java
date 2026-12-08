@@ -22,7 +22,7 @@ public class OpenFolderCommand {
     private static int openFile(CommandContext<CommandSourceStack> context) {
         final Paths path = context.getArgument("folder", Paths.class);
 
-        if (path.reqOpenLoad && Consts.OPENLOADER.loaded()) return 0;
+        if (path.reqOpenLoad && !Consts.OPENLOADER.loaded()) return 1;
 
         File file = FMLPaths.GAMEDIR.get().resolve(path.toOpen).toFile();
 

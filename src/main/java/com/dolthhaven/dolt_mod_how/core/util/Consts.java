@@ -18,6 +18,8 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import java.util.List;
 
 public class Consts {
+    public static final ModId C = new ModId("c");
+
     public static final ModId FARMERS_DELIGHT = new ModId("farmersdelight");
 
     public static final ModId BUZZIER_BEES = new ModId("buzzier_bees");

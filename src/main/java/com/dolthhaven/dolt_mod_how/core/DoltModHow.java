@@ -4,20 +4,19 @@ import com.dolthhaven.dolt_mod_how.core.other.DMHTrackedData;
 import com.dolthhaven.dolt_mod_how.core.other.DoltModHowDataUtil;
 import com.dolthhaven.dolt_mod_how.core.other.dispensers.DoltModHowDispensers;
 import com.dolthhaven.dolt_mod_how.core.registry.*;
-import com.dolthhaven.dolt_mod_how.data.DMHAdvancements;
-import com.dolthhaven.dolt_mod_how.data.DMHRecipes;
-import com.dolthhaven.dolt_mod_how.data.DMHDataRemolders;
-import com.dolthhaven.dolt_mod_how.data.DoltModHowLootTables;
+import com.dolthhaven.dolt_mod_how.data.*;
 import com.dolthhaven.dolt_mod_how.data.client.DMHBlockStatesGen;
 import com.dolthhaven.dolt_mod_how.data.client.DMHItemModelsGen;
 import com.dolthhaven.dolt_mod_how.data.client.DMHLangProvider;
 import com.dolthhaven.dolt_mod_how.data.client.DMHSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.AltverzSplash;
 import com.dolthhaven.dolt_mod_how.data.client.splash.WMWSplash;
+import com.dolthhaven.dolt_mod_how.data.registries.DMHPaths;
 import com.dolthhaven.dolt_mod_how.data.tag.*;
 import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.client.screen.splash.SplashSerializers;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
+import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -42,9 +41,12 @@ public class DoltModHow {
     public DoltModHow(IEventBus bus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, DMHConfig.COMMON_SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, DMHConfig.CLIENT_SPEC);
+
         bus.addListener(this::dataSetup);
         bus.addListener(this::commonSetup);
         bus.addListener(this::clientSetup);
+
+        bus.addListener(DMHRegistryRegistry::registerDatapackRegistries);
 
         DMHConditions.CONDITIONS.register(bus);
         DMHLootConditions.LOOT_CONDITIONS.register(bus);
@@ -80,6 +82,7 @@ public class DoltModHow {
         DMHBlockTags taggies = new DMHBlockTags(event);
         dataGen.addProvider(includeServer, taggies);
         dataGen.addProvider(includeServer, new DMHItemTags(event, taggies));
+        dataGen.addProvider(includeServer, new DMHDataRegistries(event));
         dataGen.addProvider(includeServer, new DMHEntityTags(event));
         dataGen.addProvider(includeServer, new DMHDataRemolders(event));
         dataGen.addProvider(includeServer, new DMHMobEffectTags(event));

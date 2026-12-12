@@ -21,9 +21,7 @@ public class ICommand {
                         .executes(command -> i(command, 1))
                         .then(Commands.argument("count", IntegerArgumentType.integer(1))
                                 .executes((command) -> i(command, IntegerArgumentType.getInteger(command, "count"))
-
                 ))));
-
     }
 
     private static int i(CommandContext<CommandSourceStack> command, int count) throws CommandSyntaxException {

@@ -1,6 +1,5 @@
 package com.dolthhaven.dolt_mod_how.core.other.events;
 
-import com.dolthhaven.dolt_mod_how.client.DoltCommand;
 import com.dolthhaven.dolt_mod_how.client.ICommand;
 import com.dolthhaven.dolt_mod_how.client.LevelNameCommand;
 import com.dolthhaven.dolt_mod_how.client.OpenFolderCommand;

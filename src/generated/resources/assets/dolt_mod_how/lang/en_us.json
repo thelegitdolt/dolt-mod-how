@@ -1,4 +1,17 @@
 {
   "advancements.dolt_mod_how.adventure.generate_loot_with_bad_luck.desc": "Open a loot chest while afflicted with bad luck",
-  "advancements.dolt_mod_how.adventure.generate_loot_with_bad_luck.title": "Lucky Number 13"
+  "advancements.dolt_mod_how.adventure.generate_loot_with_bad_luck.title": "Lucky Number 13",
+  "block.dolt_mod_how.wax_block": "Wax Block",
+  "effect.dolt_mod_how.generosity": "Generosity",
+  "effect.dolt_mod_how.miming": "Miming",
+  "item.dolt_mod_how.poulpo": "Poulpo",
+  "item.minecraft.lingering_potion.effect.generosity": "Lingering Potion of Generosity",
+  "item.minecraft.lingering_potion.effect.miming": "Lingering Potion of Miming",
+  "item.minecraft.potion.effect.generosity": "Potion of Generosity",
+  "item.minecraft.potion.effect.miming": "Potion of Miming",
+  "item.minecraft.splash_potion.effect.generosity": "Splash Potion of Generosity",
+  "item.minecraft.splash_potion.effect.miming": "Splash Potion of Miming",
+  "item.minecraft.tipped_arrow.effect.generosity": "Arrow of Generosity",
+  "item.minecraft.tipped_arrow.effect.miming": "Arrow of Miming",
+  "subtitles.dolt_mod_how.item.poulpo.poulpoes": "Revengeance_Mode_Select.wav.ogg"
 }

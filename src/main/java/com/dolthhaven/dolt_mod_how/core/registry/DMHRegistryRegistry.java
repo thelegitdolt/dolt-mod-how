@@ -15,8 +15,7 @@ public class DMHRegistryRegistry {
         event.dataPackRegistry(
                 DMHRegistryRegistry.PATHS,
                 PathInDir.DIRECT_CODEC,
-                PathInDir.DIRECT_CODEC,
-                RegistryBuilder::create
+                PathInDir.DIRECT_CODEC
         );
     }
 }

@@ -80,7 +80,7 @@ public class DMHEvent {
 
     @SubscribeEvent
     public static void onCommandsRegister(RegisterCommandsEvent event) {
-        OpenFolderCommand.register(event.getDispatcher());
+        OpenFolderCommand.register(event.getDispatcher(), event.getBuildContext());
         ICommand.register(event.getDispatcher(), event.getBuildContext());
         LevelNameCommand.register(event.getDispatcher());
     }

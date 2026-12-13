@@ -17,7 +17,6 @@ public record PathInDir(Path path) {
             return Path.of(folders[0], folders.length > 1 ? folders[1].split("/") : new String[]{});
         }, path -> fileConversion(path.toFile(), "")).fieldOf("path").forGetter(PathInDir::path)
     ).apply(inst, PathInDir::new));
-            ;
 
     public static String fileConversion(File file, String pathName) {
         if (file == null) return pathName;

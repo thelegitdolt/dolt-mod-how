@@ -17,6 +17,6 @@ public class DMHPaths {
         context.register(CONFIG, new PathInDir(Path.of("config")));
         context.register(LOG, new PathInDir(Path.of("log")));
         context.register(LATEST_LOG, new PathInDir(Path.of("log/latest.log")));
-        context.register(LOG, new PathInDir(Path.of("log/latest.log")));
+        context.register(RESOURCE_PACKS, new PathInDir(Path.of("resourcepacks")));
     }
 }

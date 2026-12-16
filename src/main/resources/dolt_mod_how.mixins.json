@@ -4,8 +4,6 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "dolt_mod_how.refmap.json",
   "mixins": [
-    "auditoryboatsounds.BlueprintBoatItemMixin",
-    "auditoryboatsounds.BoatItemMixin",
     "auditoryboatsounds.MinecartItemMixin",
     "vanilla.BeaconMixin",
     "vanilla.BlockItemMixin",
@@ -28,7 +26,8 @@
   ],
   "client": [
     "vanilla.ClientPacketListenerMixin",
-    "vanilla.ItemPropertiesMixin"
+    "vanilla.ItemPropertiesMixin",
+    "vanilla.client.ClientLanguageMixin"
   ],
   "mixinextras": {
     "minVersion": "0.5.0"

@@ -8,11 +8,11 @@
       "required": false
     },
     {
-      "id": "#forge:ores/lead",
+      "id": "#c:ores/lead",
       "required": false
     },
     {
-      "id": "#forge:ores/zinc",
+      "id": "#c:ores/zinc",
       "required": false
     }
   ]

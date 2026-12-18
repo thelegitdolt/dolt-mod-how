@@ -30,13 +30,14 @@ public class DMHBlockTags extends BlockTagsProvider {
         this.tag(DMHTags.MINEABLE_SHEARS).add(HONEYCOMB_BLOCK, WAX_BLOCK.get());
 
         this.tag(DMHTags.RARE_ORES).addTags(BlockTags.GOLD_ORES)
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ores/silver"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ores/tin"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ores/palladium"));
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/silver"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/tin"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/spinel"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/palladium"));
         this.tag(DMHTags.COMMON_ORES).add(AMETHYST_CLUSTER).addTags(BlockTags.IRON_ORES, BlockTags.COPPER_ORES)
                 .addOptional(ResourceLocation.fromNamespaceAndPath("pigsteel", "porkslag"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ores/lead"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ores/zinc"));
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/lead"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/zinc"));
 
         this.tag(DMHTags.CHANNELS_LIGHTNING).add(JUKEBOX);
     }

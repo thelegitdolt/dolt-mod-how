@@ -2,15 +2,19 @@
   "values": [
     "#minecraft:gold_ores",
     {
-      "id": "#forge:ores/silver",
+      "id": "#c:ores/silver",
       "required": false
     },
     {
-      "id": "#forge:ores/tin",
+      "id": "#c:ores/tin",
       "required": false
     },
     {
-      "id": "#forge:ores/palladium",
+      "id": "#c:ores/spinel",
+      "required": false
+    },
+    {
+      "id": "#c:ores/palladium",
       "required": false
     }
   ]

@@ -11,7 +11,9 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 public class LangReplacerManager extends SimpleJsonResourceReloadListener {
     public static final LangReplacerManager INSTANCE = new LangReplacerManager();
@@ -37,12 +39,19 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
         return string;
     }
 
-    public record LangReplacer(String from, String to) {
+    public record LangReplacer(String from, String to, List<Pattern> checker) {
         public static final Codec<LangReplacer> CODEC = RecordCodecBuilder.create(inst -> inst
                 .group(Codec.STRING.fieldOf("from").forGetter(LangReplacer::from),
-                        Codec.STRING.fieldOf("to").forGetter(LangReplacer::to)).apply(inst, LangReplacer::new));
+                        Codec.STRING.fieldOf("to").forGetter(LangReplacer::to),
+                        Codec.STRING.xmap(Pattern::compile, Pattern::pattern).listOf().optionalFieldOf("allMatchRegex", List.of()).forGetter(LangReplacer::checker))
+                .apply(inst, LangReplacer::new));
 
         public String process(String component, String translation) {
+            for (Pattern pattern : checker()) {
+                if (!pattern.matcher(component).find()) {
+                    return translation;
+                }
+            }
             return translation.replace(from, to);
         }
 

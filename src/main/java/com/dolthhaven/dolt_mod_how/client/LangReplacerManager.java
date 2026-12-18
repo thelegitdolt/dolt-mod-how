@@ -31,22 +31,25 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
         }
     }
 
-    public static String process(String component, String translation) {
+    public static String process(String component, String translation, String locale) {
         String string = translation;
         for (LangReplacer rep : ALL_REPLACERS.values()) {
-            string = rep.process(component, string);
+            string = rep.process(component, string, locale);
         }
         return string;
     }
 
-    public record LangReplacer(String from, String to, List<Pattern> checker) {
+    public record LangReplacer(String from, String to, String locale, List<Pattern> checker) {
         public static final Codec<LangReplacer> CODEC = RecordCodecBuilder.create(inst -> inst
                 .group(Codec.STRING.fieldOf("from").forGetter(LangReplacer::from),
                         Codec.STRING.fieldOf("to").forGetter(LangReplacer::to),
+                        Codec.STRING.optionalFieldOf("locale", "en_us").forGetter(LangReplacer::to),
                         Codec.STRING.xmap(Pattern::compile, Pattern::pattern).listOf().optionalFieldOf("allMatchRegex", List.of()).forGetter(LangReplacer::checker))
                 .apply(inst, LangReplacer::new));
 
-        public String process(String component, String translation) {
+        public String process(String component, String translation, String locale) {
+            if (!locale.equals(locale())) return translation;
+
             for (Pattern pattern : checker()) {
                 if (!pattern.matcher(component).find()) {
                     return translation;
@@ -54,7 +57,5 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
             }
             return translation.replace(from, to);
         }
-
-
     }
 }

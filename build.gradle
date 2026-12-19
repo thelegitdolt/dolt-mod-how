@@ -4,6 +4,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
     id 'org.jetbrains.kotlin.jvm'
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -17,6 +18,29 @@ sourceSets.main.resources {
     srcDir('src/generated/resources')
 
     exclude("src/generated/**/.cache")
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(layout.projectDirectory.file("changelogs.md")).asText
+    type = STABLE
+    modLoaders.add("neoforge")
+    version = mod_version
+    displayName = "${mod_name} ${minecraft_version} - ${mod_version}"
+    curseforge {
+        projectId = curseforge_id
+        accessToken = providers.gradleProperty("CURSEFORGE_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+        requires("blueprint")
+    }
+    modrinth {
+        projectId = modrinth_id
+        accessToken = providers.gradleProperty("MODRINTH_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        requires("blueprint")
+    }
 }
 
 repositories {

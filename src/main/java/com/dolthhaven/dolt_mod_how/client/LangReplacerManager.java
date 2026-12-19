@@ -7,12 +7,15 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.apache.commons.lang3.mutable.MutableInt;
 
+import java.awt.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +48,7 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
             });
         }
         DoltModHow.LOGGER.info("Successfully loaded {} lang replacers, failed to load {}", successCount, failCount);
+        Minecraft.getInstance().getLanguageManager().onResourceManagerReload(resourceManager);
     }
 
     public static String process(String component, String translation, String locale) {
@@ -64,14 +68,23 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
                 .apply(inst, LangReplacer::new));
 
         public String process(String component, String translation, String locale) {
-            if (!locale.equals(locale())) return translation;
+            if (preconditions(component, translation, locale)) {
+                return translation.replace(from, to);
+            }
+
+            return translation;
+        }
+
+        private boolean preconditions(String component, String translation, String locale) {
+            if (!locale.equals(locale())) return false;
+            if (checker.isEmpty()) return true; 
 
             for (Pattern pattern : checker()) {
                 if (pattern.matcher(component).find()) {
-                    return translation.replace(from, to);
+                    return true;
                 }
             }
-            return translation;
+            return false;
         }
     }
 }

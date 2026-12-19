@@ -59,9 +59,11 @@ public class DropSelfLootModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
-        if (state != null && checkCarefulnessRequirements(context)) {
+        if (state != null) {
             generatedLoot.clear();
-            simulateNormalBreaking(state, generatedLoot);
+            if (checkCarefulnessRequirements(context)) {
+                simulateNormalBreaking(state, generatedLoot);
+            }
         } return generatedLoot;
     }
 

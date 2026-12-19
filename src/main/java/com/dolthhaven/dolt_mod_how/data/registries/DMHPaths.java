@@ -15,8 +15,8 @@ public class DMHPaths {
 
     public static void buildPaths(BootstrapContext<PathInDir> context) {
         context.register(CONFIG, new PathInDir(Path.of("config")));
-        context.register(LOG, new PathInDir(Path.of("log")));
-        context.register(LATEST_LOG, new PathInDir(Path.of("log/latest.log")));
+        context.register(LOG, new PathInDir(Path.of("logs")));
+        context.register(LATEST_LOG, new PathInDir(Path.of("logs/latest.log")));
         context.register(RESOURCE_PACKS, new PathInDir(Path.of("resourcepacks")));
     }
 }

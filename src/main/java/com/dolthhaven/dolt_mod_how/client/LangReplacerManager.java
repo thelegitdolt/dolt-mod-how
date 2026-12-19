@@ -1,14 +1,17 @@
 package com.dolthhaven.dolt_mod_how.client;
 
+import com.dolthhaven.dolt_mod_how.core.DoltModHow;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import org.apache.commons.lang3.mutable.MutableInt;
 
 import java.util.HashMap;
 import java.util.List;
@@ -26,9 +29,22 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> allJsons, ResourceManager resourceManager, ProfilerFiller profilerFiller) {
         ALL_REPLACERS.clear();
+        MutableInt failCount = new MutableInt(0);
+        MutableInt successCount = new MutableInt(0);
+        DoltModHow.LOGGER.info("Found {} lang replacers, starting load", allJsons.size());
+
         for (Map.Entry<ResourceLocation, JsonElement> jsonFile : allJsons.entrySet()) {
-            ALL_REPLACERS.put(jsonFile.getKey(), LangReplacer.CODEC.parse(JsonOps.INSTANCE, jsonFile.getValue()).getOrThrow());
+            DataResult<LangReplacer> dataResult = LangReplacer.CODEC.parse(JsonOps.INSTANCE, jsonFile.getValue());
+            dataResult.ifError(error -> {
+                DoltModHow.LOGGER.warn("LangReplacer with path {} is broken due to {}", jsonFile.getKey(), error.message());
+                failCount.add(1);
+            });
+            dataResult.ifSuccess(rep ->{
+                successCount.add(1);
+                ALL_REPLACERS.put(jsonFile.getKey(), rep);
+            });
         }
+        DoltModHow.LOGGER.info("Successfully loaded {} lang replacers, failed to load {}", successCount, failCount);
     }
 
     public static String process(String component, String translation, String locale) {
@@ -44,18 +60,18 @@ public class LangReplacerManager extends SimpleJsonResourceReloadListener {
                 .group(Codec.STRING.fieldOf("from").forGetter(LangReplacer::from),
                         Codec.STRING.fieldOf("to").forGetter(LangReplacer::to),
                         Codec.STRING.optionalFieldOf("locale", "en_us").forGetter(LangReplacer::to),
-                        Codec.STRING.xmap(Pattern::compile, Pattern::pattern).listOf().optionalFieldOf("allMatchRegex", List.of()).forGetter(LangReplacer::checker))
+                        Codec.STRING.xmap(Pattern::compile, Pattern::pattern).listOf().optionalFieldOf("regex", List.of()).forGetter(LangReplacer::checker))
                 .apply(inst, LangReplacer::new));
 
         public String process(String component, String translation, String locale) {
             if (!locale.equals(locale())) return translation;
 
             for (Pattern pattern : checker()) {
-                if (!pattern.matcher(component).find()) {
-                    return translation;
+                if (pattern.matcher(component).find()) {
+                    return translation.replace(from, to);
                 }
             }
-            return translation.replace(from, to);
+            return translation;
         }
     }
 }

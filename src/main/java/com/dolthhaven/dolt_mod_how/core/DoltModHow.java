@@ -60,6 +60,7 @@ public class DoltModHow {
         DMHParticles.PARTICLES.register(bus);
         DMHCriteriaTriggers.TRIGGERS.register(bus);
         DMHMobEffects.POTIONS.register(bus);
+        DMHSounds.HELPER.register(bus);
         DMHItems.ITEMS.register(bus);
         DMHBlocks.BLOCKS.register(bus);
 

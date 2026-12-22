@@ -102,12 +102,15 @@ public class DMHEvent {
             BlockState state = event.getState();
             ItemStack stack = player.getItemInHand(MAIN_HAND);
             boolean correctTool = stack.isCorrectToolForDrops(state);
+            boolean common = state.is(DMHTags.COMMON_ORES);
+            boolean rare = state.is(DMHTags.RARE_ORES);
+            boolean shouldDoWork = common || rare;
 
-            if (correctTool) {
+            if (correctTool && shouldDoWork) {
                 int exp = 0;
-                if (state.is(DMHTags.COMMON_ORES)) {
+                if (common) {
                     exp = COMMON_ORE.sample(level.getRandom());
-                } else if (state.is(DMHTags.RARE_ORES)) {
+                } else if (rare) {
                     exp = RARE_ORE.sample(level.getRandom());
                 }
 

@@ -123,7 +123,7 @@ public class DMHEvent {
 
     @SubscribeEvent
     public static void hoeUntillEvent(BlockEvent.BlockToolModificationEvent event) {
-        if (event.getItemAbility() == ItemAbilities.HOE_TILL && DMHConfig.COMMON.doUntillableFarmland.get()) {
+        if (event.getItemAbility() == ItemAbilities.SHOVEL_FLATTEN && DMHConfig.COMMON.doUntillableFarmland.get()) {
             Consts.ModResource resource = event.getState().getBlockHolder().getData(DMHDatamaps.HOE_UNTILL_MAP);
             if (resource == null || !resource.exists()) return;
             event.setFinalState(resource.block().defaultBlockState());

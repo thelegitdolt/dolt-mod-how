@@ -1,1 +1,2 @@
 - Fixes drop self modifier not working
+- fix iron ore dropping xp tweak making every other ore not drop xp

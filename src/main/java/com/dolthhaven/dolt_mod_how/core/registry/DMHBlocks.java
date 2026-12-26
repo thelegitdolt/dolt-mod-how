@@ -13,10 +13,4 @@ public class DMHBlocks {
 
     public static final DeferredBlock<Block> WAX_BLOCK = BLOCKS.createBlock("wax_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEYCOMB_BLOCK)));
-
-
-    public static class DMHBlockProps {
-
-    }
-
 }

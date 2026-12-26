@@ -1,6 +1,7 @@
 package com.dolthhaven.dolt_mod_how.core;
 
 import com.teamabnormals.blueprint.core.annotations.ConfigKey;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 import org.apache.commons.lang3.tuple.Pair;
@@ -31,6 +32,7 @@ public class DMHConfig {
         public final ConfigValue<Boolean> disableEndPoem;
         public final ConfigValue<Boolean> doDispenserCauldrons;
         public final ConfigValue<Boolean> doUntillableFarmland;
+        public final ConfigValue<Boolean> doStepHeightChanges;
 
         public final ConfigValue<Boolean> hideBeaconParticles;
         public final ConfigValue<Boolean> elytraInfiniteDurability;
@@ -128,6 +130,10 @@ public class DMHConfig {
 
             builder.push("dispensers");
             doDispenserCauldrons = builder.comment("If dispensers should be able to dispense into cauldrons").define("Dispenser Cauldrons", true);
+            builder.pop();
+
+            builder.push("Players");
+            doStepHeightChanges = builder.comment("Whether players can step up blocks unless they are sneaking which in case they cannot").define("Step height changes", false);
             builder.pop();
 
             builder.push("enchantments");

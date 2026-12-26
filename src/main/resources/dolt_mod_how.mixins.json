@@ -27,6 +27,7 @@
   "client": [
     "vanilla.ClientPacketListenerMixin",
     "vanilla.ItemPropertiesMixin",
+    "vanilla.client.GhastRendererMixin",
     "vanilla.client.ClientLanguageMixin"
   ],
   "mixinextras": {

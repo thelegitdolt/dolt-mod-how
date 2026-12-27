@@ -22,13 +22,14 @@
     "vanilla.ServerLevelMixin",
     "vanilla.ServerPlayerMixin",
     "vanilla.SkeletonMixin",
-    "vanilla.SlimeMixin"
+    "vanilla.SlimeMixin",
+    "vanilla.WaterAnimalMixin"
   ],
   "client": [
     "vanilla.ClientPacketListenerMixin",
     "vanilla.ItemPropertiesMixin",
-    "vanilla.client.GhastRendererMixin",
-    "vanilla.client.ClientLanguageMixin"
+    "vanilla.client.ClientLanguageMixin",
+    "vanilla.client.GhastRendererMixin"
   ],
   "mixinextras": {
     "minVersion": "0.5.0"

@@ -32,7 +32,7 @@ public class DMHBlockTags extends BlockTagsProvider {
         this.tag(DMHTags.RARE_ORES).addTags(BlockTags.GOLD_ORES)
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/silver"))
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/tin"))
-                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/spinel"))
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/tungsten"))
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/palladium"));
         this.tag(DMHTags.COMMON_ORES).add(AMETHYST_CLUSTER).addTags(BlockTags.IRON_ORES, BlockTags.COPPER_ORES)
                 .addOptional(ResourceLocation.fromNamespaceAndPath("pigsteel", "porkslag"))

@@ -1,2 +1,4 @@
 - Fixes drop self modifier not working
+- Subterrous Wolfram now drops XP by default
+- `/open` with no parameters opens default gamedir
 - fix iron ore dropping xp tweak making every other ore not drop xp

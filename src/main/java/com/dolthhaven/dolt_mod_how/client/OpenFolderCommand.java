@@ -23,6 +23,10 @@ public class OpenFolderCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
         dispatcher.register(Commands.literal("open")
                 .requires(cs -> cs.hasPermission(0))
+                        .executes(stack -> {
+                            Util.getPlatform().openFile(FMLPaths.GAMEDIR.get().toFile());
+                            return 0;
+                        })
                 .then(Commands.argument("path", ResourceArgument.resource(context, DMHRegistryRegistry.PATHS)).executes(OpenFolderCommand::openFile)));
     }
 
@@ -33,27 +37,5 @@ public class OpenFolderCommand {
 
         Util.getPlatform().openFile(file);
         return 0;
-    }
-
-    enum Paths {
-        DATA(Path.of("config", "openloader", "data"), true),
-        RESOURCE(Path.of("config", "openloader", "resources"), true),
-        CONFIG(Path.of("config")),
-        LOGS(Path.of("logs")),
-        LATEST_LOG(Path.of("logs", "latest.log")),
-        MODS(Path.of("mods")),
-        RESOURCE_PACK(Path.of("resourcepacks"));
-
-        final Path toOpen;
-        final boolean reqOpenLoad;
-
-        Paths(Path toOpen, boolean reqOpenLoad) {
-            this.toOpen = toOpen;
-            this.reqOpenLoad = reqOpenLoad;
-        }
-
-        Paths(Path toOpen) {
-            this(toOpen, false);
-        }
     }
 }

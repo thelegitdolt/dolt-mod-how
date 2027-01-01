@@ -1,5 +1,6 @@
 package com.dolthhaven.dolt_mod_how.core.util;
 
+import io.netty.channel.SingleThreadEventLoop;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -9,11 +10,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Optional;
+
 public class RegUtil {
     public static Item item(ResourceLocation location) {
         if (BuiltInRegistries.ITEM.keySet().contains(location)) {
             return BuiltInRegistries.ITEM.get(location);
         } else return null;
+    }
+
+    public static Optional<Item> item$(ResourceLocation location) {
+        return Optional.ofNullable(item(location));
     }
 
     public static Item item(String namespace, String path) {
@@ -31,6 +38,10 @@ public class RegUtil {
 
     public static Holder<Item> itemHolder(String namespace, String path) {
         return itemHolder(ResourceLocation.fromNamespaceAndPath(namespace, path));
+    }
+
+    public static Optional<Block> block$(ResourceLocation location) {
+        return Optional.ofNullable(block(location));
     }
 
     public static Block block(ResourceLocation location) {

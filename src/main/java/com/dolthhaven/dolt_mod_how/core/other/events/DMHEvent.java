@@ -66,8 +66,7 @@ public class DMHEvent {
         while (iterator.hasNext()) {
             PotionBrewing.Mix<Potion> mix = iterator.next();
             boolean isWaterToMundaneRecipe = is(mix.from(), Consts.WATER_POTION) && is(mix.to(), Consts.MUNDANE_POTION);
-            boolean isWaterToAwkwardRecipe = is(mix.from(), Consts.WATER_POTION) && is(mix.to(), Consts.AWKWARD);
-            if (isWaterToAwkwardRecipe || isWaterToMundaneRecipe) {
+            if (isWaterToMundaneRecipe) {
                 iterator.remove();
             } else if (is(mix.from(), Consts.AWKWARD)) {
                 PotionBrewing.Mix<Potion> potion = new PotionBrewing.Mix<>(Potions.WATER, mix.ingredient(), mix.to());

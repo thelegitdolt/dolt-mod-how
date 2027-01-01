@@ -5,6 +5,7 @@ import com.dolthhaven.dolt_mod_how.core.util.Consts;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jetbrains.annotations.NotNull;
@@ -28,6 +29,13 @@ public class DMHBlockTags extends BlockTagsProvider {
 //                .addOptional(DMHUtils.Constants.DINOSAUR_CHOP)
 //                .addOptional(DMHUtils.Constants.COOKED_DINOSAUR_CHOPS);
         this.tag(DMHTags.MINEABLE_SHEARS).add(HONEYCOMB_BLOCK, WAX_BLOCK.get());
+
+        this.tag(DMHTags.REPLACEABLE).add(PINK_PETALS, MOSS_CARPET)
+                .addOptional(Consts.CHEERY_WILDFLOWERS.loc()).addOptional(Consts.HOPEFUL_WILDFLOWERS.loc()).addOptional(Consts.MOODY_WILDFLOWERS.loc())
+                .addOptional(Consts.ALPHACENE_MOSS_CARPET.loc()).addOptional(Consts.DRY_MOSS_CARPET.loc()).addOptional(Consts.FALLEN_LEAVES.loc())
+                .addOptional(Consts.RED_ALGAE_CARPET.loc());
+
+        this.tag(DMHTags.TOOL_OPTIONAL_FOR_BREAKING).add(STONE);
 
         this.tag(DMHTags.RARE_ORES).addTags(BlockTags.GOLD_ORES)
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "ores/silver"))

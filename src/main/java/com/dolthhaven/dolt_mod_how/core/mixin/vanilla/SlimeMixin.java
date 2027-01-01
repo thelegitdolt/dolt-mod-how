@@ -15,6 +15,6 @@ public class SlimeMixin {
     @Expression("seedSlimeChunk(?, ?, ?, ?).nextInt(10)")
     @ModifyExpressionValue(method = "checkSlimeSpawnRules", at = @At(value = "MIXINEXTRAS:EXPRESSION"))
     private static int DoltCompat$RemoveSlimeChunks(int original) {
-        return 0;
+        return 1000000;
     }
 }

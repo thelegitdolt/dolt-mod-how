@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.Block;
 public class DMHTags {
     public static final TagKey<Block> COMMON_ORES = blockTag("common_ores");
     public static final TagKey<Block> RARE_ORES = blockTag("rare_ores");
+    public static final TagKey<Block> REPLACEABLE = blockTag("replaceable");
+    public static final TagKey<Block> TOOL_OPTIONAL_FOR_BREAKING = blockTag("tool_optional_for_breaking");
     public static final TagKey<Block> NO_XP_CROPS = blockTag("no_xp_crops");
     public static final TagKey<Block> CHANNELS_LIGHTNING = blockTag("channels_lightning");
     public static final TagKey<Block> MINEABLE_SHEARS = externalBlockTag("minecraft", "mineable/shear");

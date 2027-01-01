@@ -1,0 +1,34 @@
+{
+  "values": [
+    "minecraft:pink_petals",
+    "minecraft:moss_carpet",
+    {
+      "id": "wilderflowers:cheery_wildflowers",
+      "required": false
+    },
+    {
+      "id": "wilderflowers:hopeful_wildflowers",
+      "required": false
+    },
+    {
+      "id": "wilderflowers:moody_wildflowers",
+      "required": false
+    },
+    {
+      "id": "species:alphacene_moss_carpet",
+      "required": false
+    },
+    {
+      "id": "windswept:dry_moss_carpet",
+      "required": false
+    },
+    {
+      "id": "spawn:fallen_leaves",
+      "required": false
+    },
+    {
+      "id": "spawn:red_algae_carpet",
+      "required": false
+    }
+  ]
+}

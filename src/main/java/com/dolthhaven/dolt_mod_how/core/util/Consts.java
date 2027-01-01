@@ -25,6 +25,8 @@ public class Consts {
     public static final ModId BUZZIER_BEES = new ModId("buzzier_bees");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
 
+    public static final ModId DITR = new ModId("ditr");
+
     public static final ModId MINECRAFT = new ModId("minecraft");
     public static final ModId OPENLOADER = new ModId("openloader");
     public static final ModId SPAWN = new ModId("spawn");
@@ -41,6 +43,7 @@ public class Consts {
     public static final ModResource FOUR_LEAF_CLOVER = BUZZIER_BEES.resource("four_leaf_clover");
 
     public static final ModResource FALLEN_LEAVES = SPAWN.resource("fallen_leaves");
+    public static final ModResource OBSIDIAN_DIAMOND_ORE = DITR.resource("obsidian_diamond_ore");
 
     public static final ModResource ALPHACENE_MOSS_CARPET = SPECIES.resource("alphacene_moss_carpet");
     public static final ModResource DRY_MOSS_CARPET = WINDSWEPT.resource("dry_moss_carpet");
@@ -55,9 +58,6 @@ public class Consts {
     public static final ModResource RICH_SOIL_FARMLAND = FARMERS_DELIGHT.resource("rich_soil_farmland");
     public static final ModResource RICH_SOIL = FARMERS_DELIGHT.resource("rich_soil");
     public static final ModResource RAKED_GRAVEL = SUPPLEMENTARIES.resource("raked_gravel");
-
-    public static final List<ResourceLocation> SHOULD_MAKE_REPLACEABLE = List
-            .of(HOPEFUL_WILDFLOWERS.loc, CHEERY_WILDFLOWERS.loc, MOODY_WILDFLOWERS.loc, FALLEN_LEAVES.loc, ALPHACENE_MOSS_CARPET.loc, DRY_MOSS_CARPET.loc, RED_ALGAE_CARPET.loc);
 
 
     public record ModId(String id) {

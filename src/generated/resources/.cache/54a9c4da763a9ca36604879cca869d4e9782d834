@@ -1,2 +1,4 @@
-// 1.21.1	2027-01-01T18:01:35.211503	Tags for minecraft:item mod id dolt_mod_how
+// 1.21.1	2027-01-01T18:21:40.34111	Tags for minecraft:item mod id dolt_mod_how
 bf232dea63e7d0bd3871b3cf6886f137d32e0122 data/c/tags/item/tools/shear.json
+bf232dea63e7d0bd3871b3cf6886f137d32e0122 data/minecraft/tags/item/enchantable/durability.json
+bf232dea63e7d0bd3871b3cf6886f137d32e0122 data/minecraft/tags/item/enchantable/mining.json

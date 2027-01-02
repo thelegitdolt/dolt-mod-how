@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "d": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    " d",
+    "d "
+  ],
+  "result": {
+    "count": 1,
+    "id": "dolt_mod_how:diamond_shears"
+  }
+}

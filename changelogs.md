@@ -1,6 +1,1 @@
-- Fixes drop self modifier not working
-- Subterrous Wolfram now drops XP by default
-- `/open` with no parameters opens default gamedir
-- At poulpo's behest made it so that aquatic mobs are no longer affected by bubble columns 
-- Added Poulpo
-- fix iron ore dropping xp tweak making every other ore not drop xp
+- Added diamond shears

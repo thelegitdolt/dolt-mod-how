@@ -13,5 +13,6 @@ public class DMHItemModelsGen extends BlueprintItemModelProvider {
     @Override
     protected void registerModels() {
         generatedItem(DMHItems.POULPO);
+        generatedItem(DMHItems.DIAMOND_SHEARS);
     }
 }

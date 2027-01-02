@@ -1,5 +1,7 @@
-// 1.21.1	2026-12-02T10:51:03.148103	Recipes
+// 1.21.1	2027-01-01T18:01:35.211827	Recipes
 bbae4ba73da7c8303f08e25bbabfdd3395d692dd data/dolt_mod_how/advancement/recipes/building_blocks/wax_block.json
 3972519bf6bc306b83ce43c25b68de6ffeb7c6bb data/dolt_mod_how/advancement/recipes/misc/honeycomb.json
+1acf45ee0b33d9ff66b3d8a068a3428c0c0911e3 data/dolt_mod_how/advancement/recipes/tools/diamond_shears.json
+f11d0850d4a5e44dfcd88d58e7f2c0564dc634f0 data/dolt_mod_how/recipe/diamond_shears.json
 e6c813e12aa21b4348a312f3a37e50ac3976b212 data/dolt_mod_how/recipe/honeycomb.json
 d32e830ac1a56b496b0292575de32a33e19b8757 data/dolt_mod_how/recipe/wax_block.json

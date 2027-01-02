@@ -15,6 +15,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import java.util.function.Supplier;
 
 import static com.dolthhaven.dolt_mod_how.core.registry.DMHBlocks.WAX_BLOCK;
+import static com.dolthhaven.dolt_mod_how.core.registry.DMHItems.DIAMOND_SHEARS;
 import static com.dolthhaven.dolt_mod_how.core.registry.DMHItems.POULPO;
 
 public class DMHLangProvider extends LanguageProvider {
@@ -25,6 +26,7 @@ public class DMHLangProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         addItem(POULPO, "Poulpo");
+        addItem(DIAMOND_SHEARS, "Diamond Shears");
         addBlock(WAX_BLOCK, "Wax Block");
         potion(DMHMobEffects.GENEROSITY, "Generosity");
         potion(DMHMobEffects.MIMING, "Miming");

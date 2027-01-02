@@ -25,10 +25,7 @@ public class Consts {
     public static final ModId BUZZIER_BEES = new ModId("buzzier_bees");
     public static final ModId CAVERNS_AND_CHASMS = new ModId("caverns_and_chasms");
 
-    public static final ModId DITR = new ModId("ditr");
-
     public static final ModId MINECRAFT = new ModId("minecraft");
-    public static final ModId OPENLOADER = new ModId("openloader");
     public static final ModId SPAWN = new ModId("spawn");
     public static final ModId SPECIES = new ModId("species");
     public static final ModId SUPPLEMENTARIES = new ModId("supplementaries");
@@ -43,7 +40,6 @@ public class Consts {
     public static final ModResource FOUR_LEAF_CLOVER = BUZZIER_BEES.resource("four_leaf_clover");
 
     public static final ModResource FALLEN_LEAVES = SPAWN.resource("fallen_leaves");
-    public static final ModResource OBSIDIAN_DIAMOND_ORE = DITR.resource("obsidian_diamond_ore");
 
     public static final ModResource ALPHACENE_MOSS_CARPET = SPECIES.resource("alphacene_moss_carpet");
     public static final ModResource DRY_MOSS_CARPET = WINDSWEPT.resource("dry_moss_carpet");

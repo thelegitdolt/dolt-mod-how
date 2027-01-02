@@ -9,8 +9,6 @@ public class DoltModHowDataUtil {
     }
 
     public static void changeBlockProperties() {
-        RegUtil.block$(Consts.OBSIDIAN_DIAMOND_ORE.loc()).ifPresent(ditr -> {
-            ditr.defaultBlockState().destroySpeed = 25f;
-        });
+
     }
 }
